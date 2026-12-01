@@ -3,6 +3,7 @@
 # again (the file comes back byte for byte) and downgrades through pacman -Syuu.
 # Runs as root (CI's Arch container), against a fixture pacman.conf and stub pacman.
 set -euo pipefail
+((EUID == 0)) || { echo 'channel: skipped (needs root, as in CI)'; exit 0; }
 kriss=$(realpath "$(dirname "$0")/../kriss")
 t=$(mktemp -d)
 trap 'rm -rf "$t"' EXIT

@@ -107,7 +107,8 @@ with tempfile.TemporaryDirectory() as t:
                                                        "com.spotify.Client", "org.libreoffice.LibreOffice"]
 
     # Start's index, written by `kriss-store --write-index` without Qt.
-    env = dict(os.environ, KRISS_STORE_FLATPAK=t, XDG_CACHE_HOME=t + "/cache", LANG="ms_MY.UTF-8")
+    env = {k: v for k, v in os.environ.items() if k not in ("LANGUAGE", "LC_ALL", "LC_MESSAGES")}
+    env.update(KRISS_STORE_FLATPAK=t, XDG_CACHE_HOME=t + "/cache", LANG="ms_MY.UTF-8")
     subprocess.run([sys.executable, "-B", str(HERE / "kriss_store.py"), "--write-index"], env=env, check=True)
     rows = json.loads(pathlib.Path(t, "cache/kriss/store.json").read_text())
     assert {"id": "com.spotify.Client", "name": "Spotify", "summary": "Online music streaming service",
