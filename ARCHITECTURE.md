@@ -62,15 +62,21 @@ distro team's workload, and it is out of scope.
 | `linux-kriss` | Kernel for x86-64-v3, built with CachyOS patches (EEVDF/BORE, sched_ext) and LTO |
 | `linux-kriss-generic` | The same kernel for baseline x86-64: the live ISO's kernel, kept on CPUs without v3 |
 | `linux-kriss-asahi` | The Asahi kernel for Apple Silicon Macs (aarch64 only, §13) |
-| `kriss-tools` | `kriss` (with `kriss tune` and `kriss install`), `kriss-ctl`, `kriss-vm` |
+| `kriss-tools` | `kriss` (`update`, `install`, `search`, `remove`, `tune`, `reset`, `rollback`, `report`, `winapps`, `nvidia`, `guest`, `channel`), `kriss-migrate`, `kriss-vm` |
+| `kriss-welcome` | The first-boot app: game checker, Bring your apps, Copy from Windows, Drivers and extras |
 | `kriss-store` | The Store: find, install, update and remove apps (Flathub and the `kriss-meta-*` packs) |
-| `kriss-shell` | The KrissOS Shell (panel, dock, launcher, notifications, lock screen) |
-| `kriss-theme` | Wallpapers, icons, cursors, GTK/Qt/terminal colors, Plymouth, Limine, SDDM/greeter |
-| `kriss-settings` | Default configs in `/etc/skel` and `/usr/share/kriss`, plus pacman/snapper/sbctl hooks |
-| `kriss-installer` | The Calamares sequence, module configs, desktop picker and install scripts (branding ships in `kriss-theme`) |
-| `calamares` | A pinned build of upstream Calamares, which Arch does not package |
+| `kriss-shell` | The KrissOS Shell (taskbar/dock, Start launcher, Settings, notifications, widgets, lock & login screen) |
+| `cosmic-comp-kriss` | `cosmic-comp` with KrissOS patches (window animations, touchpad workspace gestures, pointer acceleration, corners/shadows; x86-64) |
+| `cosmic-settings-kriss` | `cosmic-settings` patched for deep-linking pages from KrissOS Settings (x86-64) |
+| `fcitx5-kriss`, `fcitx5-osk` | `fcitx5` with the modifier fix needed by `fcitx5-osk` (the touch on-screen keyboard) |
+| `kriss-theme` | Wallpapers, icons, cursors, GTK/Qt/COSMIC/terminal colours, Plymouth, Limine, SDDM and Calamares branding |
+| `kriss-settings` | Default configs in `/etc/skel`, `/etc/xdg` and `/usr/share/kriss`, plus Limine/Plymouth/Secure Boot/snapper hooks |
+| `kriss-installer`, `calamares` | The Calamares sequence, module configs, desktop picker, install scripts, and a pinned build of upstream Calamares |
+| `shim-signed` | Fedora's Microsoft-signed shim and MokManager for Secure Boot |
+| `winpodx` | WinPodX for running Windows apps in seamless windows (`kriss-meta-winapps`) |
+| `nvidia-580xx-utils`, `lib32-nvidia-580xx-utils` | Pinned NVIDIA 580 driver builds for Maxwell, Pascal and Volta GPUs (`kriss nvidia setup`) |
 | `kriss-keyring` | The public key for signing packages |
-| `kriss-meta-*` | Metapackages: `-base`, `-gaming`, `-ai`, `-winapps`, `-vfio` |
+| `kriss-meta-gaming`, `kriss-meta-winapps` | Metapackages for the gaming stack and WinPodX Windows apps |
 
 Rule: a package goes into `[kriss]` only if it is ours or needs patching. Anything else
 comes from Arch or a pinned AUR build, and the AUR builds are kept to a minimum.
@@ -145,12 +151,15 @@ and installs KDE Plasma, which is not on the ISO. Offline, Plasma falls back to 
 krissos/
 ├── ARCHITECTURE.md
 ├── pkgs/            # one PKGBUILD directory per [kriss] package
-├── tools/           # kriss, kriss-ctl, kriss-vm (source)
-├── shell/           # KrissOS Shell source
+├── tools/           # kriss, kriss-migrate, kriss-vm (source)
+├── shell/           # KrissOS Shell & Settings source
+├── welcome/         # KrissOS Welcome (first-boot app)
+├── store/           # KrissOS Store
 ├── theme/           # design tokens + generated assets
 ├── installer/       # Calamares sequence, module configs and install scripts
 ├── iso/             # archiso profile
 ├── aarch64/         # Apple Silicon image (§13)
+├── site/            # bilingual website (EN + MS)
 └── .github/workflows/
 ```
 
@@ -195,8 +204,12 @@ available as the installer's alternative.
 - **Plasma theming:** `kriss-theme` ships the colour scheme, a look-and-feel package and
   the wallpaper, all generated from `theme/tokens.json`. `kriss-settings` makes them the
   default through `/etc/xdg` (kdeglobals, plasmarc, kcminputrc) and `/etc/sddm.conf.d`.
-- **KrissOS Shell:** runs as Wayland layer-shell clients on top of `cosmic-comp`. We don't fork
-  the compositor, which keeps the maintenance cost low.
+- **KrissOS Shell:** runs as Wayland layer-shell clients on top of `cosmic-comp`. Rather than
+  maintaining a standalone fork, x86-64 ships `cosmic-comp-kriss` (upstream `cosmic-comp` plus
+  focused patches in `pkgs/cosmic-comp-kriss/` for window open/close animations, three-finger
+  workspace gestures, pointer acceleration, screen corners and shadows) and
+  `cosmic-settings-kriss` (deep-link patches for pages not yet native in KrissOS Settings);
+  aarch64 uses upstream `cosmic-comp` from Arch Linux ARM.
   - **Phase 1 test:** confirm that cosmic-comp's layer-shell and protocol support covers a
     panel, dock, launcher, notifications and lock screen without running the rest of the
     COSMIC session.
@@ -225,17 +238,18 @@ available as the installer's alternative.
 | `muted` | `#6B7680` |
 
 - **Style:** soft and rounded. Floating windows with large corner radii and a light rim, and
-  no coloured ring around the focused window. Light and dark window themes over a dark wallpaper.
+  no coloured ring around the focused window by default (an optional accent border can be turned
+  on in Settings > Personalise > Windows). Light and dark window themes over a day/night wallpaper.
   One taskbar, full width along the bottom edge and 48 px tall like Windows 11, holds the
-  launcher, apps and status, with acrylic blur and a soft top rim. Sky Cyan is the default and
-  only shipped accent; users may pick another in settings. No neon.
+  launcher, apps and status, with acrylic blur and a soft top rim. Sky Cyan is the default
+  accent; users may pick another in Settings > Personalise. No neon.
 - **Material:** shell surfaces are tinted and blurred (acrylic) through `ext-background-effect`,
   which cosmic-comp and Quickshell both support. Solid surfaces are the fallback when blur is off.
 - **Layouts:** the Windows-familiar layout (centred taskbar) is the default. An optional Mac
-  layout follows: top bar, centred dock, window buttons on the left, in the KrissOS look, with no
-  Apple logo, fonts or icons. Users pick one in `kriss-welcome` and can switch in settings.
-  Familiar, never a clone: neither layout copies Windows or macOS visuals. Plan:
-  `docs/shell-roadmap.md`.
+  layout is built in: top bar, centred dock, window buttons on the left, in the KrissOS look, with
+  no Apple logo, fonts or icons. Users can switch between them in Settings > Personalise or from
+  the bar's right-click menu. Familiar, never a clone: neither layout copies Windows or macOS
+  visuals. Plan: `docs/shell-roadmap.md`.
 - **Type:** Inter + JetBrains Mono (OFL, both in Arch's extra repo; Inter is the closest free match to Apple's SF Pro, which may not ship off Apple hardware), rendered like macOS: grey smoothing, light hinting, stem darkening.
 - **Apps:** COSMIC Files, Terminal and Settings get KrissOS dark and light COSMIC themes, built
   from the tokens by libcosmic's own ThemeBuilder (`shell/cosmic-theme/`), and a matching
@@ -353,7 +367,7 @@ kriss-vm revert         # restore every file `kriss-vm` changed from its backups
    sbctl.
 4. `kriss tune` and the gaming metapackage.
 5. `kriss-vm` (desktop first). The laptop paths for systems with no MUX switch come in `115`.
-6. WinBoat tier and the AI setup.
+6. WinPodX tier and the AI setup.
 7. `110`: the first tagged release.
 
 ## 13. Apple Silicon image

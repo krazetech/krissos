@@ -55,9 +55,9 @@ Presentation {
     }
     Page {
         heading: "Bring your apps"
-        body: "Discover is your app store. On first login, KrissOS Welcome shows what replaces each Windows app you use."
+        body: "The Store has your apps. On first login, KrissOS Welcome shows what replaces each Windows app you use."
         headingMs: "Bawa aplikasi anda"
-        bodyMs: "Discover ialah gedung aplikasi anda. Pada log masuk pertama, KrissOS Welcome menunjukkan pengganti bagi setiap aplikasi Windows yang anda guna."
+        bodyMs: "Store menyediakan aplikasi anda. Pada log masuk pertama, KrissOS Welcome menunjukkan pengganti bagi setiap aplikasi Windows yang anda guna."
     }
     Page {
         heading: "Ready for games"

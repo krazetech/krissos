@@ -200,6 +200,8 @@ heading must match the tag exactly (`## 110-rc1`, `## 110`).
 - Booting no longer loads nouveau's GSP firmware into the initramfs (#32).
 - kriss-vm boot entries and kriss-welcome pages (#33).
 - A stray duplicate file that stopped the shell from starting (#70).
+- The installer slideshow now points to the Store instead of KDE Discover, and KrissOS
+  Welcome's app notes reflect WinPodX and built-in zip support in Files.
 
 ## 0.1-alpha
 
