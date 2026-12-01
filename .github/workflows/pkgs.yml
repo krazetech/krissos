@@ -3,9 +3,9 @@ name: packages
 on:
   push:
     branches: [main]
-    paths: ['pkgs/**', '!pkgs/linux-kriss/**', '!pkgs/linux-kriss-asahi/**', '!pkgs/cosmic-comp-kriss/**', '!pkgs/cosmic-settings-kriss/**', 'tools/**', 'shell/**', 'store/**', 'theme/**', 'installer/**', '.github/workflows/pkgs.yml']
+    paths: ['pkgs/**', '!pkgs/linux-kriss/**', '!pkgs/linux-kriss-asahi/**', '!pkgs/cosmic-comp-kriss/**', '!pkgs/cosmic-settings-kriss/**', 'tools/**', 'shell/**', 'welcome/**', 'store/**', 'theme/**', 'installer/**', '.github/workflows/pkgs.yml']
   pull_request:
-    paths: ['pkgs/**', '!pkgs/linux-kriss/**', '!pkgs/linux-kriss-asahi/**', '!pkgs/cosmic-comp-kriss/**', '!pkgs/cosmic-settings-kriss/**', 'tools/**', 'shell/**', 'store/**', 'theme/**', 'installer/**', '.github/workflows/pkgs.yml']
+    paths: ['pkgs/**', '!pkgs/linux-kriss/**', '!pkgs/linux-kriss-asahi/**', '!pkgs/cosmic-comp-kriss/**', '!pkgs/cosmic-settings-kriss/**', 'tools/**', 'shell/**', 'welcome/**', 'store/**', 'theme/**', 'installer/**', '.github/workflows/pkgs.yml']
   workflow_dispatch:
 
 permissions:
@@ -29,17 +29,30 @@ jobs:
       - name: Install build tools
         run: |
           printf '\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n' >> /etc/pacman.conf
-          pacman -Syu --noconfirm --needed git github-cli shellcheck jq
+          pacman -Syu --noconfirm --needed git github-cli shellcheck jq nodejs python
 
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check PKGBUILD versions on pull requests
+        if: github.event_name == 'pull_request'
+        run: tools/ci/version-check.sh "origin/$GITHUB_BASE_REF" HEAD
 
       - name: Lint tools
-        run: shellcheck tools/kriss tools/kriss-migrate tools/kriss-update-notify tools/ci/*.sh tools/ci/fake-gh aarch64/*.sh installer/kriss-install installer/lib/* pkgs/kriss-settings/root/usr/bin/kriss-limine-update pkgs/kriss-settings/root/usr/share/libalpm/scripts/kriss-plymouth pkgs/kriss-settings/root/usr/lib/initcpio/post/kriss-limine iso/install-test.sh iso/secureboot-test.sh pkgs/kriss-settings/root/usr/bin/kriss-secureboot
+        run: shellcheck tools/kriss tools/kriss-migrate tools/kriss-update-notify tools/kriss-vm tools/ci/*.sh tools/ci/fake-gh aarch64/*.sh installer/kriss-install installer/lib/* pkgs/kriss-settings/root/usr/bin/kriss-limine-update pkgs/kriss-settings/root/usr/share/libalpm/scripts/kriss-plymouth pkgs/kriss-settings/root/usr/lib/initcpio/post/kriss-limine iso/build.sh iso/boot-test.sh iso/install-test.sh iso/secureboot-test.sh iso/test/autoinstall pkgs/kriss-settings/root/usr/bin/kriss-secureboot
 
-      - name: Test the publish and promote scripts
+      - name: Test the publish, promote and version-check scripts
         run: |
           tools/ci/publish-test.sh
           tools/ci/promote-test.sh
+          tools/ci/version-check-test.sh
+
+      - name: Test kriss-vm and shell helpers
+        run: |
+          tools/kriss-vm --self-test
+          node shell/fuzzy-check
+          python shell/a11y-check --test
 
       - name: Test kriss channel
         run: tools/ci/channel-test.sh

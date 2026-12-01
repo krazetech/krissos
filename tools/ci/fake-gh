@@ -10,6 +10,7 @@ case $cmd in
     [ -d "$rel" ] || exit 1
     if [ "${1:-}" = --json ]; then ls "$rel"; fi ;;
   create) mkdir "$rel" ;;
+  edit) [ -d "$rel" ] || exit 1 ;;
   download)
     [ -d "$rel" ] || exit 1
     while [ $# -gt 0 ]; do

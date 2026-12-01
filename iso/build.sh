@@ -33,13 +33,15 @@ id builder >/dev/null 2>&1 || useradd -m builder
 src="$work/src" local_repo="$work/kriss-local"
 rm -rf "$src" "$local_repo"
 mkdir -p "$src" "$local_repo"
-cp -a "$here/../pkgs" "$here/../theme" "$here/../tools" "$here/../shell" "$here/../installer" "$here/../store" "$src/"
+cp -a "$here/../pkgs" "$here/../theme" "$here/../tools" "$here/../shell" "$here/../welcome" "$here/../installer" "$here/../store" "$src/"
 chown -R builder "$src" "$local_repo"
 for p in kriss-keyring kriss-settings kriss-theme kriss-tools kriss-shell kriss-installer shim-signed; do
   su builder -c "cd '$src/pkgs/$p' && PKGDEST='$local_repo' makepkg --noconfirm --nodeps"
 done
-# The Store's tests need PySide6 and Kirigami; the packages workflow runs them.
-su builder -c "cd '$src/pkgs/kriss-store' && PKGDEST='$local_repo' makepkg --noconfirm --nodeps --nocheck"
+# Welcome's and the Store's tests need PySide6 (and Kirigami); the packages workflow runs them.
+for p in kriss-welcome kriss-store; do
+  su builder -c "cd '$src/pkgs/$p' && PKGDEST='$local_repo' makepkg --noconfirm --nodeps --nocheck"
+done
 # The repos this build installs from. Until the first publish there is no [kriss-testing].
 conf=$work/pacman.conf
 cp "$here/pacman.conf" "$conf"
@@ -57,10 +59,12 @@ fi
 pacman --config "$conf" -Sy
 for p in calamares cosmic-comp-kriss cosmic-settings-kriss fcitx5-kriss fcitx5-osk; do
   dir=$src/pkgs/$p
+  # shellcheck disable=SC1091,SC2154 # pkgver, pkgrel, depends and makedepends come from the PKGBUILD
   want=$(source "$dir/PKGBUILD" && echo "$pkgver-$pkgrel")
   have=$(pacman --config "$conf" -Sl | awk -v p="$p" '$2 == p {print $3; exit}')
   if [ "$want" != "$have" ]; then
     echo "Building $p $want (the repos have '${have:-none}')"
+    # shellcheck disable=SC1091,SC2154
     (source "$dir/PKGBUILD" && pacman -S --noconfirm --needed "${depends[@]}" "${makedepends[@]}")
     su builder -c "cd '$dir' && PKGDEST='$local_repo' makepkg --noconfirm --nodeps"
   fi

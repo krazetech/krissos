@@ -101,12 +101,12 @@ stub sudo 'echo "sudo $*" >>"$T/log"'
 reset() {
   printf '%s\n' 'glibc 2.40-1' 'base-devel 1-2' 'firefox 131.0-1' >"$T/installed"
   : >"$T/foreign"; echo cmake >"$T/orphans"; : >"$T/flatinstalled"; : >"$T/log"
-  echo c1 >"$T/commit"; rm -rf "$T/offline" "${T:?}"/home/* "${T:?}"/cache/*
+  echo c1 >"$T/commit"; rm -rf "$T/offline" "$T/defaults-seen" "${T:?}"/home/* "${T:?}"/cache/*
 }
 run() { # run ARGS...: output in $out, exit status in $rc; answers come from $in
   rc=0
   out=$(PATH="$T/bin:$PATH" SUDO_USER=builder KRISS_AUR_URL=https://aur.test KRISS_AUR_DIR="$T/home" \
-    KRISS_PKG_CACHE="$T/cache" "$kriss" "$@" 2>&1 <<<"${in:-}") || rc=$?
+    KRISS_PKG_CACHE="$T/cache" KRISS_DEFAULTS_SEEN="$T/defaults-seen" "$kriss" "$@" 2>&1 <<<"${in:-}") || rc=$?
 }
 fail() { printf 'FAIL %s\n--- output\n%s\n--- log\n%s\n' "$1" "$out" "$(cat "$T/log")"; exit 1; }
 has() { [[ $out == *"$1"* ]] || fail "$2: no '$1'"; }
