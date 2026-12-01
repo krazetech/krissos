@@ -158,8 +158,10 @@ menu() {
             desc=$(xml description "$snaps/$n/info.xml")
             type=$(xml type "$snaps/$n/info.xml")
             case $type in single | '') type= ;; *) type=" [$type]" ;; esac
+            local snap_cmd
+            snap_cmd=$(sed -E "s:subvol=/?@([ ,]|$):subvol=@snapshots/$n/snapshot\1:" <<<"$cmdline")
             entry '    ' "///${date%:*} ${desc:-snapshot}$type (#$n)" "$kernel" "$initrd" \
-                "${cmdline/subvol=@/subvol=@snapshots/$n/snapshot} kriss_snapshot=1" \
+                "$snap_cmd kriss_snapshot=1" \
                 "$base ${ver%%-*}, snapshot $n, taken ${date%:*} UTC"
         done
     fi

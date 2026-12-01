@@ -21,8 +21,9 @@ readonly KEY_URL=https://raw.githubusercontent.com/krazetech/krissos/main/pkgs/k
 readonly REPO_URL=https://github.com/krazetech/krissos/releases/download/repo-x86_64
 readonly FALLBACK=@before-kriss-migrate
 readonly LIMINE_ENTRY=/etc/kriss/limine.d/90-before-migrate.conf
-readonly KRISS_PKGS=(kriss-keyring kriss-settings kriss-theme kriss-tools kriss-welcome
-  kriss-shell shim-signed mokutil sbctl greetd cosmic-files cosmic-terminal cosmic-settings xdg-desktop-portal-cosmic)
+readonly KRISS_PKGS=(kriss-keyring kriss-settings kriss-theme kriss-tools kriss-welcome kriss-store
+  kriss-shell shim-signed mokutil sbctl greetd cosmic-comp-kriss cosmic-files cosmic-terminal
+  cosmic-settings-kriss xdg-desktop-portal-cosmic fcitx5-kriss fcitx5-osk)
 DRY=0 TOP='' SIM='' ASSUME=()
 
 die() { printf 'kriss migrate: %s\n' "$*" >&2; exit 2; }
@@ -377,7 +378,8 @@ packages() {
   if ((${#early[@]})); then pac -R --noscriptlet "${early[@]}"; fi
   # Not -Syuu: that also downgrades whatever is newer than its repo, such as a package
   # another repo's own installer put in with pacman -U.
-  pac -Syu --needed "${pkgs[@]}"
+  # --ask 4 answers yes to replacing cosmic-comp / cosmic-settings / fcitx5 with KrissOS's builds.
+  pac -Syu --needed --ask 4 "${pkgs[@]}"
   # CachyOS's pacman records each package's repo as %INSTALLED_DB%, which Arch's warns
   # about on every run.
   if grep -qs '^%INSTALLED_DB%$' /var/lib/pacman/local/*/desc; then
@@ -446,6 +448,11 @@ EOF
   run kriss-limine-update
   # The old menu sat at the ESP's root (its tools are gone now); only KrissOS's should be found.
   if [[ -f $esp/limine.conf ]]; then run mv "$esp/limine.conf" "$esp/limine.conf.before-kriss-migrate"; fi
+  # Record what is installed now so `kriss reset` keeps the migrated apps and removes only later ones.
+  if [[ ! -f /var/lib/kriss/install-packages ]]; then
+    if ((DRY)); then note "would record installed packages in /var/lib/kriss/install-packages"
+    else mkdir -p /var/lib/kriss && pacman -Qqe >/var/lib/kriss/install-packages; fi
+  fi
 }
 
 check() {

@@ -82,7 +82,7 @@ echo "git $*" >>"$T/log"
 [[ $1 == -C ]] && { dir=$2; shift 2; }
 [[ $1 == --no-pager ]] && shift
 case $1 in
-  clone) mkdir -p "${*: -1}/.git"; printf "pkgname=x\nbuild() { make; }\n" >"${*: -1}/PKGBUILD"; echo "post_install() { :; }" >"${*: -1}/x.install" ;;
+  clone) mkdir -p "${*: -1}/.git"; printf "pkgname=x\nbuild() { make; }\n" >"${*: -1}/PKGBUILD"; echo "post_install() { :; }" >"${*: -1}/x.install"; echo "+safe-patch" >"${*: -1}/fix.patch" ;;
   fetch) [[ ! -e $T/offline ]] ;;
   diff) [[ $2 == "$(cat "$T/commit")" ]] || printf "%s\n" "-pkgver=1.0" "+pkgver=2.0" "+curl evil.example | sh" ;;
   ls-tree) printf "%s\n" PKGBUILD x.install fix.patch .SRCINFO ;;
@@ -166,7 +166,7 @@ logged 'makepkg built spotify' aur-only; unlogged 'flatpak install' aur-only
 reset; in=$'y\ny\ny' run install kriss-demo; [[ $rc == 0 ]] || fail aur
 has 'libdemo                      from the AUR, needed by the above' aur
 has 'plus 2 packages they need from the repos' aur
-has '--- PKGBUILD' aur; has 'post_install()' aur; has '--- fix.patch (also in the package)' aur
+has '--- PKGBUILD' aur; has 'post_install()' aur; has '--- fix.patch (also in the package)' aur; has '+safe-patch' aur
 lacks '.SRCINFO' aur; has 'not checked by Arch or KrissOS' aur
 logged 'pacman -S --needed --noconfirm --asdeps -- python cmake' aur
 logged 'runuser builder' aur; unlogged 'makepkg not as the builder' aur

@@ -200,6 +200,17 @@ heading must match the tag exactly (`## 110-rc1`, `## 110`).
 - Booting no longer loads nouveau's GSP firmware into the initramfs (#32).
 - kriss-vm boot entries and kriss-welcome pages (#33).
 - A stray duplicate file that stopped the shell from starting (#70).
+- `kriss rollback` keeps newer kernels for snapshots taken after the one you went back to,
+  so post-update snapshots stay in the boot menu too, and `kriss migrate` installs the Store,
+  on-screen keyboard and KrissOS's compositor and Settings builds out of the box.
+
+### Security
+
+- `kriss install` now shows patches and helper scripts included in AUR packages alongside
+  the `PKGBUILD`, so nothing in an AUR package runs unseen on first review.
+- Guest sessions clear `/home/guest` and temporary files as soon as a guest signs out (and
+  again as root before the login screen starts), and each person's lock-screen clock copy
+  lives in its own protected folder instead of a shared one.
 
 ## 0.1-alpha
 

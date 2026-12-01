@@ -1,7 +1,7 @@
 # Maintainer: Kraze Tech
 pkgname=kriss-tools
 pkgver=0.10.1
-pkgrel=1
+pkgrel=2
 pkgdesc='KrissOS system tools'
 arch=('any')
 url='https://github.com/krazetech/krissos'

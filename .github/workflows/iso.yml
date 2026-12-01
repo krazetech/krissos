@@ -169,8 +169,8 @@ jobs:
           fi
           install -d -m 700 ~/.ssh
           (umask 077 && printf '%s\n' "$SF_SSH_KEY" >~/.ssh/sourceforge)
-          ssh-keyscan frs.sourceforge.net >>~/.ssh/known_hosts 2>/dev/null
-          export RSYNC_RSH="ssh -i $HOME/.ssh/sourceforge -o IdentitiesOnly=yes -o BatchMode=yes"
+          cat tools/ci/keys/sourceforge.known_hosts >>~/.ssh/known_hosts
+          export RSYNC_RSH="ssh -i $HOME/.ssh/sourceforge -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes"
           dest=krazetech@frs.sourceforge.net:/home/frs/project/krissos
           if [[ $GITHUB_REF == refs/tags/* ]]; then dir=releases/$GITHUB_REF_NAME; else dir=preview; fi
           # rsync creates only the last directory level, so make the folders first.
