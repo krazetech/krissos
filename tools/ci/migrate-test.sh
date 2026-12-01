@@ -60,6 +60,9 @@ done
 for p in limine snapper heroic-games-launcher firefox-wayland-cachy-hg proton-cachyos-slr linux-cachyos; do
   ! infra_pkg "$p" || fail "$p should stay (kernels go in their own step)"
 done
+for p in kriss-store cosmic-comp-kriss cosmic-settings-kriss fcitx5-kriss fcitx5-osk; do
+  [[ " ${KRISS_PKGS[*]} " == *" $p "* ]] || fail "KRISS_PKGS lacks $p"
+done
 
 # Kernel command lines.
 cl='BOOT_IMAGE=/vmlinuz quiet nowatchdog splash amdgpu.ppfeaturemask=0xffffffff rw rootflags=subvol=/@ root=UUID=1553924a'

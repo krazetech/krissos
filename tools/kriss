@@ -370,16 +370,24 @@ cmd_rollback() {
   in_snapshot || die "rollback starts from a snapshot. Reboot, pick one under KrissOS > Snapshots in the boot menu, then run kriss rollback."
   ((EUID == 0)) || exec sudo "$0" rollback "$@"
   local n top old ver base ok
-  n=$(sed -n 's|.*subvol=@snapshots/\([0-9]*\)/snapshot.*|\1|p' "$PROC/cmdline")
+  n=$(sed -n 's|.*subvol=/*@snapshots/\([0-9]*\)/snapshot.*|\1|p' "$PROC/cmdline")
   [[ -n $n ]] || die "cannot tell which snapshot is running."
   read -rp "Make snapshot $n your system? The current one is kept as a backup. [y/N] " ok
   [[ $ok == [yY]* ]] || return 1
   top=$(mktemp -d)
   mount -o subvolid=5 "$(findmnt -nvo SOURCE /.snapshots)" "$top"
+  [[ ! -e $top/@.new ]] || btrfs subvolume delete "$top/@.new"
   old=@.old-$(date +%Y%m%d-%H%M%S)
   btrfs subvolume snapshot "$top/@snapshots/$n/snapshot" "$top/@.new"
   mv "$top/@" "$top/$old"
   mv "$top/@.new" "$top/@"
+  # Keep the replaced system's kernels under /boot/kriss/ before overwriting /boot/, so
+  # newer snapshots (such as the post-update snapshot) stay bootable in the Limine menu.
+  while read -r ver base; do
+    [[ -f /boot/vmlinuz-$base && -f /boot/initramfs-$base.img ]] || continue
+    mkdir -p "/boot/kriss/$ver"
+    cp "/boot/vmlinuz-$base" "/boot/initramfs-$base.img" "/boot/kriss/$ver/"
+  done < <(for f in "$top/$old"/usr/lib/modules/*/pkgbase; do [[ -f $f ]] && echo "$(basename "${f%/pkgbase}") $(<"$f")"; done)
   umount "$top" && rmdir "$top"
   while read -r ver base; do
     [[ -f /boot/kriss/$ver/vmlinuz-$base ]] || continue
@@ -471,8 +479,10 @@ reset_finish() { # at boot, as root: do what kriss reset scheduled
   echo "kriss: resetting this PC ($mode)"
   apps=$(reset_added_apps)
   if [[ -n $apps ]]; then
-    # shellcheck disable=SC2086 # one package per word
-    pacman -Rns --noconfirm $apps || echo "kriss: some apps could not be removed" >&2
+    # shellcheck disable=SC2086 # one package per word; fall back to one by one if a dependency holds one back
+    if ! pacman -Rns --noconfirm $apps; then
+      for f in $apps; do pacman -Rns --noconfirm "$f" || echo "kriss: could not remove $f" >&2; done
+    fi
   fi
   if command -v flatpak >/dev/null; then
     flatpak uninstall --system --all --noninteractive || echo "kriss: some Flatpak apps could not be removed" >&2
@@ -1100,14 +1110,19 @@ aur_review() {
     echo "What changed since you last built it:"
     as_user git -C "$dir" --no-pager diff "$last" origin/HEAD
   else
-    # PKGBUILD runs as you to build; .install scripts run as root when pacman installs it.
-    for f in $(as_user git -C "$dir" ls-tree --name-only origin/HEAD); do
+    # PKGBUILD runs as you to build; .install scripts run as root when pacman installs it;
+    # patches and helper scripts in the repo run during build or install too, so show them.
+    while IFS= read -r f; do
       case $f in
         PKGBUILD | *.install) printf -- '--- %s\n' "$f"; as_user git -C "$dir" --no-pager show "origin/HEAD:$f" ;;
         .SRCINFO | .gitignore | .nvchecker.toml) ;;
-        *) printf -- '--- %s (also in the package)\n' "$f" ;;
+        *)
+          printf -- '--- %s (also in the package)\n' "$f"
+          as_user git -C "$dir" --no-pager show "origin/HEAD:$f" | head -c 65536
+          printf '\n'
+          ;;
       esac
-    done
+    done < <(as_user git -C "$dir" ls-tree --name-only origin/HEAD)
   fi
   printf '\nThis script is written by the AUR community, not checked by Arch or KrissOS.\n'
   ask "Build $name with it? [y/N]" n || return 1

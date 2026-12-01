@@ -137,15 +137,51 @@ switch-user)
     # VT (kriss-switch-user@.service, a second greetd; polkit lets the person at the PC start
     # it), or back to that one if it is up already. The login screen's "Back to" buttons and
     # this session's lock screen bring them back here.
+    [ "$(id -un)" = guest ] && exit 1
     qs -p "$qml" ipc call lock lock 2>/dev/null || loginctl lock-session
     sleep 0.5
     greeter=$(loginctl list-sessions --no-legend | awk '$3 == "greeter" { print $1; exit }')
     if [ -n "$greeter" ]; then
         exec loginctl activate "$greeter"
     fi
+    # Cap concurrent switch-user units at 8 so repeated calls cannot exhaust VTs.
+    if [ "$(systemctl list-units --plain --no-legend 'kriss-switch-user@*.service' 2>/dev/null | wc -l)" -ge 8 ]; then
+        exit 1
+    fi
     # A new instance each time: one that someone signed in through is that person's session now,
     # and starting it again would do nothing.
     exec systemctl start "kriss-switch-user@$(date +%s).service"
+    ;;
+prepare-greeter)
+    # Run as root before greetd starts (greetd.conf, kriss-switch-user@.service): give each
+    # non-guest user their own 0755 folder under /var/lib/kriss/lock-clock (no 1777 squatting),
+    # and wipe /home/guest as root whenever no guest session is active.
+    [ "$(id -u)" -eq 0 ] || exit 0
+    lc=/var/lib/kriss/lock-clock
+    install -d -m 0755 -o root -g root "$lc"
+    chmod 0755 "$lc"
+    getent passwd | awk -F: '$3 >= 1000 && $3 < 60000 && $1 != "guest" && $7 !~ /(nologin|false)$/ { print $1, $3, $4 }' |
+    while read -r u uid gid; do
+        if [ -L "$lc/$u" ] || { [ -e "$lc/$u" ] && [ ! -d "$lc/$u" ]; }; then rm -rf "${lc:?}/$u"; fi
+        install -d -m 0755 -o "$uid" -g "$gid" "$lc/$u"
+        # Migrate pre-110 flat $u.json only when that user actually owned it.
+        if [ -f "$lc/$u.json" ] && [ ! -L "$lc/$u.json" ]; then
+            if [ "$(stat -c %u "$lc/$u.json" 2>/dev/null)" = "$uid" ] && [ ! -f "$lc/$u/clock.json" ]; then
+                mv -f "$lc/$u.json" "$lc/$u/clock.json"
+            else
+                rm -f "$lc/$u.json"
+            fi
+        fi
+    done
+    if [ -e /var/lib/kriss/guest ] && [ -d /home/guest ] &&
+       ! loginctl list-sessions --no-legend 2>/dev/null | awk '{print $3}' | grep -qx guest; then
+        loginctl terminate-user guest 2>/dev/null || true
+        find /tmp /var/tmp -user guest -delete 2>/dev/null || true
+        chmod -R u+rwx /home/guest 2>/dev/null || true
+        find /home/guest -mindepth 1 -delete 2>/dev/null || true
+        cp -a /etc/skel/. /home/guest/ 2>/dev/null || true
+        chown -R guest:guest /home/guest 2>/dev/null || true
+    fi
     ;;
 reapply-modes)
     # Coming back from Switch user, cosmic-comp can leave a monitor showing a stale, zoomed
@@ -197,7 +233,9 @@ greeter)
 "")
     # The guest account (`kriss guest on`): every sign-in starts from a fresh home.
     if [ "$(id -un)" = guest ] && [ -e /var/lib/kriss/guest ] && [ "$HOME" = /home/guest ]; then
+        chmod -R u+rwx /home/guest 2>/dev/null
         find /home/guest -mindepth 1 -delete 2>/dev/null
+        find /tmp /var/tmp -user guest -delete 2>/dev/null
         cp -a /etc/skel/. /home/guest/
         cd /home/guest || exit 1
     fi
@@ -371,6 +409,11 @@ EOF
     systemctl --user stop kriss-shell-session.target graphical-session.target
     kill "$daemon" "$idle" "$comp" 2>/dev/null
     wait "$comp"
+    if [ "$(id -un)" = guest ] && [ -e /var/lib/kriss/guest ] && [ "$HOME" = /home/guest ]; then
+        chmod -R u+rwx /home/guest 2>/dev/null || true
+        find /home/guest -mindepth 1 -delete 2>/dev/null || true
+        find /tmp /var/tmp -user guest -delete 2>/dev/null || true
+    fi
     ;;
 *)
     echo "usage: kriss-shell [launcher|quick|notifications|calendar|widgets|lock|desktop|taskview|desktops add|clipboard|emoji|snap|layout windows|mac|input next|taskbar ACTION|switcher next|media playPause|brightness STEP|screenshot [region]|greeter]" >&2

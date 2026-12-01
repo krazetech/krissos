@@ -531,7 +531,7 @@ Singleton {
     function writeLockCopy() {
         const o = config.lockClock, copy = { primary: Displays.primary };
         for (const k of ["position", "stack", "size", "weight", "font", "style", "date", "widgets", "depth"]) copy[k] = o[k];
-        Quickshell.execDetached(["sh", "-c", 'd=/var/lib/kriss/lock-clock; [ -w "$d" ] && printf %s "$1" > "$d/.$2.json" && mv -f "$d/.$2.json" "$d/$2.json"',
+        Quickshell.execDetached(["sh", "-c", 'd="/var/lib/kriss/lock-clock/$2"; [ -d "$d" ] && [ -O "$d" ] && printf %s "$1" > "$d/.clock.json" && mv -f "$d/.clock.json" "$d/clock.json"',
             "sh", JSON.stringify(copy), Quickshell.env("USER") ?? "user"]);
     }
 

@@ -35,7 +35,7 @@ ShellRoot {
     }
     FileView {
         id: clockCopy
-        path: root.users.length ? "/var/lib/kriss/lock-clock/" + root.users[root.user][0] + ".json" : ""
+        path: root.users.length ? "/var/lib/kriss/lock-clock/" + root.users[root.user][0] + "/clock.json" : ""
         printErrors: false
     }
     property var sessions: []   // [[name, command, desktop names]], the KrissOS Shell first

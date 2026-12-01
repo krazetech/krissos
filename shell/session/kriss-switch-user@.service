@@ -6,5 +6,6 @@ Description=KrissOS login screen for another person (Switch user)
 After=systemd-user-sessions.service plymouth-quit-wait.service
 
 [Service]
+ExecStartPre=-/usr/bin/kriss-shell prepare-greeter
 ExecStart=/usr/bin/greetd --config /usr/share/kriss-shell/greetd-switch.toml
 Restart=no
