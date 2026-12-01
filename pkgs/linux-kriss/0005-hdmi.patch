@@ -1,7 +1,7 @@
-Origin: https://github.com/CachyOS/linux tag cachyos-7.3.4-1, commit 4a9cb58cea8a6087494c2279670e2132b6373a2c (Merge branch '7.3/hdmi' into 7.3/base-dev)
+Origin: https://github.com/CachyOS/linux tag cachyos-7.3.7-2, commit 16121bbf42b6224a0b87a03b05275bcf7b9c97f3 (Merge branch '7.3/hdmi' into 7.3/base-dev)
 Squashed diff of the upstream commits below; their headers are unmodified.
 
-commit bfd02102c6dbd93c02c26ef154211cc6fdd6d1ef
+commit 4dd838d6ff7733a8461b4a05a9eb927b11b7929b
 Author: Fangzhi Zuo <Jerry.Zuo@amd.com>
 Date:   Fri Aug 14 12:43:41 2026 -0400
 
@@ -33,7 +33,7 @@ Date:   Fri Aug 14 12:43:41 2026 -0400
     Signed-off-by: Fangzhi Zuo <Jerry.Zuo@amd.com>
     Reviewed-by: Harry Wentland <harry.wentland@amd.com>
 
-commit 6667afd57f777a2bed29ccb8ec5a3d93e4a9fdba
+commit 6d6e0dc87bc586e3bd08794cda52ed579db6f9ae
 Author: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 Date:   Fri Aug 14 12:43:42 2026 -0400
 
@@ -61,7 +61,7 @@ Date:   Fri Aug 14 12:43:42 2026 -0400
     Tested-by: Bernhard Berger <bernhard.berger@gmail.com>
     Reviewed-by: Harry Wentland <harry.wentland@amd.com>
 
-commit 9ad5475bc364a7fdac45273463f49e558abd18ed
+commit ba5f518c11f66ac8d8b0589b387058052059c945
 Author: Fangzhi Zuo <jerry.zuo@amd.com>
 Date:   Fri Aug 14 12:43:43 2026 -0400
 
@@ -87,7 +87,7 @@ Date:   Fri Aug 14 12:43:43 2026 -0400
     Signed-off-by: Fangzhi Zuo <Jerry.Zuo@amd.com>
     Reviewed-by: Harry Wentland <harry.wentland@amd.com>
 
-commit a0596ba19d53a1302dc2d405ce26766a57b95fc5
+commit 39c2bf2f3172c15778cbe944be23b00e0a398fb7
 Author: Fangzhi Zuo <jerry.zuo@amd.com>
 Date:   Fri Aug 14 12:43:44 2026 -0400
 
@@ -112,7 +112,7 @@ Date:   Fri Aug 14 12:43:44 2026 -0400
     Signed-off-by: Fangzhi Zuo <Jerry.Zuo@amd.com>
     Reviewed-by: Harry Wentland <harry.wentland@amd.com>
 
-commit 6f11071b4a1a305d42e61fb7d943c703cbdbd6fb
+commit d115480b26745b89638f910aa8dfcc5e5b8a5671
 Author: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 Date:   Tue Sep 1 15:12:49 2026 -0400
 
@@ -136,7 +136,7 @@ Date:   Tue Sep 1 15:12:49 2026 -0400
     Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
     Signed-off-by: Fangzhi Zuo <Jerry.Zuo@amd.com>
 
-commit 5a42488d82a8df3e22507259babfc45fd88d820a
+commit 595c33035d41f458fbea352334874b07a6d31e11
 Author: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
 Date:   Tue Sep 1 15:12:50 2026 -0400
 
@@ -161,7 +161,7 @@ Date:   Tue Sep 1 15:12:50 2026 -0400
     Signed-off-by: Tomasz Pakuła <tomasz.pakula.oficjalny@gmail.com>
     Signed-off-by: Fangzhi Zuo <Jerry.Zuo@amd.com>
 
-commit 96f023bb8c13bbe6662f28da97cf5b5787e58fe1
+commit 43e40ab66cc02913ea0dd3bf9e5a73d8d06ff23f
 Author: Fangzhi Zuo <Jerry.Zuo@amd.com>
 Date:   Tue Sep 1 15:12:51 2026 -0400
 
@@ -178,12 +178,36 @@ Date:   Tue Sep 1 15:12:51 2026 -0400
     
     Signed-off-by: Fangzhi Zuo <Jerry.Zuo@amd.com>
 
+commit e7b9f96d1131a7ed35d6cd3b4df3b157b3aecaff
+Author: Peter Jung <admin@ptr1337.dev>
+Date:   Thu Nov 26 06:53:54 2026 +0100
+
+    drm/amd/display: Keep HF-VSDB VRR when the FreeSync VCP check runs
+    
+    The restored FreeSync VCP code check clears freesync_capable for any
+    SIGNAL_TYPE_HDMI_TYPE_A sink without an EDID FreeSync VCP code. It runs
+    after the HDMI 2.1 HF-VSDB fallback, so sinks that advertise VRR only in
+    the HDMI Forum VSDB (no AMD VSDB, hence no VCP code) lose the capability
+    the fallback just granted. vrr_capable and passive_vrr_capable end up 0
+    even though the VRR range is parsed correctly.
+    
+    This hits HDMI 2.1 TVs (e.g. LG OLED, Samsung QN90C) on 7.3.6, where the
+    check was backported to stable.
+    
+    Track whether the HF-VSDB fallback granted VRR and skip the VCP clear for
+    that HDMI case only. Sinks with an AMD VSDB and PCON sinks keep the
+    existing behaviour.
+    
+    Fixes: e4dca268eea6 ("drm/amd/display: Restore FreeSync VCP code check for HDMI/PCON sinks")
+    Link: https://github.com/CachyOS/distribution/issues/647
+    Signed-off-by: Peter Jung <admin@ptr1337.dev>
+
 ---
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index a1eef5ec2..4b35de53e 100644
+index fa0c3ed6a..fc7cf1403 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -4049,9 +4049,12 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
+@@ -4053,9 +4053,12 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_commit *state,
  		}
  
  		if (acrtc_state->stream) {
@@ -210,7 +234,7 @@ index 881c8d1c3..20095d28b 100644
  	bool abm_sysfs_forbidden;
  	uint8_t abm_level;
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 45a69bf43..11f1f223f 100644
+index bfcc8ad75..f4efe6d09 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 @@ -2007,6 +2007,7 @@ amdgpu_dm_connector_atomic_duplicate_state(struct drm_connector *connector)
@@ -229,7 +253,15 @@ index 45a69bf43..11f1f223f 100644
  			drm_connector_attach_color_format_property(&aconnector->base,
  								   supported_colorformats);
  		}
-@@ -3895,6 +3897,15 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+@@ -3867,6 +3869,7 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+ 	struct amdgpu_hdmi_vsdb_info vsdb_info = {0};
+ 	const struct edid *edid;
+ 	bool freesync_capable = false;
++	bool hf_vsdb_vrr = false;
+ 	enum adaptive_sync_type as_type = ADAPTIVE_SYNC_TYPE_NONE;
+ 
+ 	if (!connector->state) {
+@@ -3895,6 +3898,15 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
  	if (!adev->dm.freesync_module || !dc_supports_vrr(sink->ctx->dce_version))
  		goto update;
  
@@ -245,7 +277,7 @@ index 45a69bf43..11f1f223f 100644
  	/* FIXME: Get rid of drm_edid_raw() */
  	edid = drm_edid_raw(drm_edid);
  
-@@ -3921,7 +3932,9 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+@@ -3921,7 +3933,9 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
  			amdgpu_dm_connector->as_type = ADAPTIVE_SYNC_TYPE_EDP;
  		}
  
@@ -256,7 +288,7 @@ index 45a69bf43..11f1f223f 100644
  		i = parse_hdmi_amd_vsdb(amdgpu_dm_connector, edid, &vsdb_info);
  		if (i >= 0) {
  			amdgpu_dm_connector->vsdb_info = vsdb_info;
-@@ -3937,6 +3950,59 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+@@ -3937,6 +3951,61 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
  				connector->display_info.monitor_range.max_vfreq = vsdb_info.max_refresh_rate_hz;
  			}
  		}
@@ -304,8 +336,10 @@ index 45a69bf43..11f1f223f 100644
 +				}
 +
 +				if (amdgpu_dm_connector->max_vfreq -
-+				    amdgpu_dm_connector->min_vfreq > 10)
++				    amdgpu_dm_connector->min_vfreq > 10) {
 +					freesync_capable = true;
++					hf_vsdb_vrr = true;
++				}
 +
 +				connector->display_info.monitor_range.min_vfreq =
 +					amdgpu_dm_connector->min_vfreq;
@@ -316,7 +350,23 @@ index 45a69bf43..11f1f223f 100644
  	}
  
  	if (amdgpu_dm_connector->dc_link)
-@@ -3967,7 +4033,8 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+@@ -3975,8 +4044,13 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+ 			amdgpu_dm_connector->min_vfreq;
+ 	}
+ 
+-	/* HDMI/PCON without an EDID FreeSync VCP code is not FreeSync-capable. */
+-	if ((sink->sink_signal == SIGNAL_TYPE_HDMI_TYPE_A ||
++	/*
++	 * HDMI/PCON without an EDID FreeSync VCP code is not FreeSync-capable,
++	 * unless the HDMI sink got its VRR range from the HDMI 2.1 HF-VSDB.
++	 * Such sinks typically lack an AMD VSDB and therefore have no
++	 * FreeSync VCP code.
++	 */
++	if (((sink->sink_signal == SIGNAL_TYPE_HDMI_TYPE_A && !hf_vsdb_vrr) ||
+ 	     as_type == FREESYNC_TYPE_PCON_IN_WHITELIST) &&
+ 	    !sink->edid_caps.freesync_vcp_code)
+ 		freesync_capable = false;
+@@ -3985,7 +4059,8 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
  	if (do_mccs) {
  		dm_helpers_read_mccs_caps(adev->dm.dc->ctx, amdgpu_dm_connector->dc_link, sink);
  
@@ -326,7 +376,7 @@ index 45a69bf43..11f1f223f 100644
  			freesync_capable = false;
  
  		if (sink->mccs_caps.freesync_supported && freesync_capable)
-@@ -3975,8 +4042,15 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
+@@ -3993,8 +4068,15 @@ void amdgpu_dm_update_freesync_caps(struct drm_connector *connector,
  	}
  
  update:
@@ -343,7 +393,7 @@ index 45a69bf43..11f1f223f 100644
  
  	if (connector->state && amdgpu_dm_connector->dc_link && !freesync_capable &&
  	    amdgpu_dm_connector->dc_link->replay_settings.config.replay_supported) {
-@@ -3987,4 +4061,7 @@ update:
+@@ -4005,4 +4087,7 @@ update:
  	if (connector->vrr_capable_property)
  		drm_connector_set_vrr_capable_property(connector,
  						       freesync_capable);
@@ -352,7 +402,7 @@ index 45a69bf43..11f1f223f 100644
 +		drm_connector_set_passive_vrr_capable_property(connector, freesync_capable);
  }
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
-index 7e484adb4..db3bc37a1 100644
+index a51cf46d0..6d6e3b3b8 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
 @@ -37,6 +37,7 @@
@@ -363,7 +413,7 @@ index 7e484adb4..db3bc37a1 100644
  
  bool amdgpu_dm_is_dc_timing_adjust_needed(struct dm_crtc_state *old_state,
  					  struct dm_crtc_state *new_state)
-@@ -137,6 +138,12 @@ void amdgpu_dm_get_freesync_config_for_crtc(
+@@ -145,6 +146,12 @@ void amdgpu_dm_get_freesync_config_for_crtc(
  		config.vsif_supported = true;
  		config.btr = true;
  
@@ -376,7 +426,7 @@ index 7e484adb4..db3bc37a1 100644
  		if (fs_vid_mode) {
  			config.state = VRR_STATE_ACTIVE_FIXED;
  			config.fixed_refresh_in_uhz = new_crtc_state->freesync_config.fixed_refresh_in_uhz;
-@@ -148,9 +155,18 @@ void amdgpu_dm_get_freesync_config_for_crtc(
+@@ -156,9 +163,18 @@ void amdgpu_dm_get_freesync_config_for_crtc(
  		}
  	} else {
  		config.state = VRR_STATE_UNSUPPORTED;
@@ -395,7 +445,7 @@ index 7e484adb4..db3bc37a1 100644
  }
  EXPORT_IF_KUNIT(amdgpu_dm_get_freesync_config_for_crtc);
  
-@@ -229,6 +245,9 @@ void amdgpu_dm_update_freesync_state_on_stream(
+@@ -254,6 +270,9 @@ void amdgpu_dm_update_freesync_state_on_stream(
  		&vrr_infopacket,
  		pack_sdp_v1_3);
  
@@ -405,7 +455,7 @@ index 7e484adb4..db3bc37a1 100644
  	new_crtc_state->freesync_vrr_info_changed |=
  		(memcmp(&new_crtc_state->vrr_infopacket,
  			&vrr_infopacket,
-@@ -240,6 +259,35 @@ void amdgpu_dm_update_freesync_state_on_stream(
+@@ -265,6 +284,35 @@ void amdgpu_dm_update_freesync_state_on_stream(
  	new_stream->vrr_infopacket = vrr_infopacket;
  	new_stream->allow_freesync = mod_freesync_get_freesync_enabled(&vrr_params);
  
@@ -606,10 +656,10 @@ index 68d59e17f..6ca4b369e 100644
  		*val = (state->degamma_lut) ? state->degamma_lut->base.id : 0;
  	else if (property == config->ctm_property)
 diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index 8b4baed06..8dd69ec4a 100644
+index 0e39431e8..f10b0452e 100644
 --- a/drivers/gpu/drm/drm_connector.c
 +++ b/drivers/gpu/drm/drm_connector.c
-@@ -2393,6 +2393,16 @@ EXPORT_SYMBOL(drm_mode_create_scaling_mode_property);
+@@ -2395,6 +2395,16 @@ EXPORT_SYMBOL(drm_mode_create_scaling_mode_property);
   *
   *	Absence of the property should indicate absence of support.
   *
@@ -626,7 +676,7 @@ index 8b4baed06..8dd69ec4a 100644
   * "VRR_ENABLED":
   *	Default &drm_crtc boolean property that notifies the driver that the
   *	content on the CRTC is suitable for variable refresh rate presentation.
-@@ -2411,6 +2421,17 @@ EXPORT_SYMBOL(drm_mode_create_scaling_mode_property);
+@@ -2413,6 +2423,17 @@ EXPORT_SYMBOL(drm_mode_create_scaling_mode_property);
   *
   *	The driver may place further restrictions within these minimum
   *	and maximum bounds.
@@ -644,7 +694,7 @@ index 8b4baed06..8dd69ec4a 100644
   */
  
  /**
-@@ -2444,6 +2465,37 @@ int drm_connector_attach_vrr_capable_property(
+@@ -2446,6 +2467,37 @@ int drm_connector_attach_vrr_capable_property(
  }
  EXPORT_SYMBOL(drm_connector_attach_vrr_capable_property);
  
@@ -682,7 +732,7 @@ index 8b4baed06..8dd69ec4a 100644
  /**
   * drm_connector_attach_scaling_mode_property - attach atomic scaling mode property
   * @connector: connector to attach scaling mode property on.
-@@ -3154,6 +3206,27 @@ void drm_connector_set_vrr_capable_property(
+@@ -3156,6 +3208,27 @@ void drm_connector_set_vrr_capable_property(
  }
  EXPORT_SYMBOL(drm_connector_set_vrr_capable_property);
  
@@ -711,10 +761,10 @@ index 8b4baed06..8dd69ec4a 100644
   * drm_connector_set_panel_orientation - sets the connector's panel_orientation
   * @connector: connector for which to set the panel-orientation property.
 diff --git a/drivers/gpu/drm/drm_crtc.c b/drivers/gpu/drm/drm_crtc.c
-index 63ead8ba6..bd666dbc3 100644
+index 5295ec122..78daf8c2a 100644
 --- a/drivers/gpu/drm/drm_crtc.c
 +++ b/drivers/gpu/drm/drm_crtc.c
-@@ -322,6 +322,8 @@ static int __drm_crtc_init_with_planes(struct drm_device *dev, struct drm_crtc *
+@@ -319,6 +319,8 @@ static int __drm_crtc_init_with_planes(struct drm_device *dev, struct drm_crtc *
  					   config->prop_out_fence_ptr, 0);
  		drm_object_attach_property(&crtc->base,
  					   config->prop_vrr_enabled, 0);

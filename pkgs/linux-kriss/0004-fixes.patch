@@ -1,7 +1,7 @@
-Origin: https://github.com/CachyOS/linux tag cachyos-7.3.4-1, commit c99c04b747ef4d0dd72d6bf7ef18ecd9925486a6 (Merge branch '7.3/fixes' into 7.3/base-dev)
+Origin: https://github.com/CachyOS/linux tag cachyos-7.3.7-2, commit 79af568bde35583935cd024a27a514aed911cfc0 (Merge branch '7.3/fixes' into 7.3/base-dev)
 Squashed diff of the upstream commits below; their headers are unmodified.
 
-commit c90c777f9f7ce867fe7154aa9cfd4ebec7fc8292
+commit 90bbd26b339babca940f4bbe8ed3988e1629d3b4
 Author: Eric Naim <dnaim@cachyos.org>
 Date:   Mon Apr 13 15:40:34 2026 +0800
 
@@ -15,7 +15,7 @@ Date:   Mon Apr 13 15:40:34 2026 +0800
     
     Signed-off-by: Eric Naim <dnaim@cachyos.org>
 
-commit df68eb7bafa0a18601aeff41f65062436f80a956
+commit b40db0636a10cb12568d63fbe3f9c236ceda3507
 Author: Christoffer Sandberg <cs@tuxedo.de>
 Date:   Mon May 12 11:51:54 2025 +0200
 
@@ -23,7 +23,7 @@ Date:   Mon May 12 11:51:54 2025 +0200
     
     Signed-off-by: Christoffer Sandberg <cs@tuxedo.de>
 
-commit 13805bdf27ca5903d9d41d741e5c87dca586739d
+commit 6a9eecd1e0454d422bdbc4d833b30ffa15afa50a
 Author: Christoffer Sandberg <cs@tuxedo.de>
 Date:   Tue Jul 1 09:29:21 2025 +0200
 
@@ -31,7 +31,7 @@ Date:   Tue Jul 1 09:29:21 2025 +0200
     
     Signed-off-by: Christoffer Sandberg <cs@tuxedo.de>
 
-commit eb155ccbd4567db1ff9aeab3685f8f1fb135fcb4
+commit a4abf4b654675263c3349b5576cf029f10e94f39
 Author: mnacakanov <petrushksa@gmail.com>
 Date:   Sun Dec 21 10:30:48 2025 -0500
 
@@ -39,7 +39,7 @@ Date:   Sun Dec 21 10:30:48 2025 -0500
     
     By default BT starts up but doesn't show any devices when you try to pair. Adding the device id in block list, fixes that.
 
-commit a82b45662d416814e30c761f60afb5ece44f971c
+commit 4389686c4f57c71bc2820c1bf28f763c73284f43
 Author: Eric Naim <dnaim@cachyos.org>
 Date:   Sun Feb 8 23:03:53 2026 +0800
 
@@ -47,7 +47,7 @@ Date:   Sun Feb 8 23:03:53 2026 +0800
     
     Signed-off-by: Eric Naim <dnaim@cachyos.org>
 
-commit 3abc003bf2a413690b0d5db175e50af838d255b6
+commit d6daf7b093d21819cd17b88489349545e162394b
 Author: Huang Shijie <shijie@os.amperecomputing.com>
 Date:   Tue Jul 22 18:26:00 2025 +0800
 
@@ -85,7 +85,7 @@ Date:   Tue Jul 22 18:26:00 2025 +0800
     Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
     Reviewed-by: Valentin Schneider <vschneid@redhat.com>
 
-commit f38c1aede384969fb6de20f3c859d3d146a1b8d0
+commit 002485ba384f8ee27869aa3df852d5e9052df312
 Author: Xie Yuanbin <qq570070308@gmail.com>
 Date:   Sun Mar 1 16:35:20 2026 +0800
 
@@ -144,7 +144,7 @@ Date:   Sun Mar 1 16:35:20 2026 +0800
     Cc: Arnd Bergmann <arnd@arndb.de>
     Signed-off-by: Xie Yuanbin <qq570070308@gmail.com>
 
-commit 929056a37f56a6666437433b5a9f10e99cfc640c
+commit 686966b053a97b4b22818e98f0378cf8e59aaeda
 Author: Taylor Hewetson <taylor@exponent.digital>
 Date:   Sun Apr 19 07:08:58 2026 +1200
 
@@ -175,7 +175,7 @@ Date:   Sun Apr 19 07:08:58 2026 +1200
     
     Signed-off-by: Taylor Hewetson <taylor@exponent.digital>
 
-commit 99d4f73dbc9c8c9c3f34e6c4450b2c87682e300b
+commit f43a13063e61d96da48020747ce8f6f82a3311a7
 Author: Eric Naim <dnaim@cachyos.org>
 Date:   Tue Jun 2 10:27:28 2026 +0700
 
@@ -187,7 +187,7 @@ Date:   Tue Jun 2 10:27:28 2026 +0700
     
     Signed-off-by: Eric Naim <dnaim@cachyos.org>
 
-commit 3ae3d192fabbd2066f89397dade820f5d107cdeb
+commit 4e1e882247c992574a988455ddeffb35b265d06c
 Author: Cole Leavitt <cole@unwrap.rs>
 Date:   Mon Apr 20 10:44:06 2026 -0700
 
@@ -212,7 +212,7 @@ Date:   Mon Apr 20 10:44:06 2026 -0700
     Fixes: d1e879ec600f ("wifi: iwlwifi: add iwlmld sub-driver")
     Signed-off-by: Cole Leavitt <cole@unwrap.rs>
 
-commit 18a890878b5114f8b54856256fff29ff048b6a35
+commit 5b5fe41dc868ca1013ae62dec18baa01cce7f661
 Author: Eric Naim <dnaim@cachyos.org>
 Date:   Sat Jul 18 20:30:09 2026 +0700
 
@@ -223,7 +223,7 @@ Date:   Sat Jul 18 20:30:09 2026 +0700
     
     Signed-off-by: Eric Naim <dnaim@cachyos.org>
 
-commit d10310a163cefdadf7e42689243b15eef85a5435
+commit 0c24cdda312dda01c839c82e142644175f945b8a
 Author: Eric Naim <dnaim@cachyos.org>
 Date:   Tue Sep 15 10:05:48 2026 +0800
 
@@ -237,7 +237,7 @@ Date:   Tue Sep 15 10:05:48 2026 +0800
     
     Signed-off-by: Eric Naim <dnaim@cachyos.org>
 
-commit 68f054f6774bdacae6631f36e0984606e6287033
+commit 3e7a80ffb585aa126b546afac408a16d9efce70e
 Author: Hao Li <hao.li@linux.dev>
 Date:   Mon Sep 21 17:41:13 2026 +0800
 
@@ -350,55 +350,7 @@ Date:   Mon Sep 21 17:41:13 2026 +0800
     Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
     Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
 
-commit 2d0a9e75fe414c9bdd15e3ca5850fa6677632f78
-Author: Ramses de Norre <ramses@well-founded.dev>
-Date:   Thu Aug 27 13:52:56 2026 +0200
-
-    wireguard: queueing: preserve tstamp_type when encapsulating packet
-    
-    Sending traffic through a wireguard tunnel on a host using the fq
-    qdisc fills the log with:
-    
-      fq: likely mono tstamp with tstamp_type 0
-    
-    An skb carries a timestamp in skb->tstamp and, separately, a
-    skb->tstamp_type field recording which clock that timestamp came from.
-    The two have to agree.
-    
-    When wireguard encapsulates a packet it calls wg_reset_packet(), which
-    clears the fields that must not leak from the inner packet into the
-    tunnel packet. It does so in two steps:
-    
-      skb_scrub_packet(skb, true);
-      memset(&skb->headers, 0, sizeof(skb->headers));
-    
-    skb_scrub_packet() deliberately keeps skb->tstamp when it holds a
-    monotonic timestamp: that value is the time the packet is scheduled to
-    be sent, and the qdisc still needs it. The memset then zeroes
-    skb->tstamp_type, because that field sits inside the headers group
-    while skb->tstamp does not. The packet therefore leaves wireguard
-    carrying a monotonic timestamp labelled as a realtime one.
-    
-    Nothing noticed until commit c4f796c4f16b ("net_sched: sch_fq: convert
-    skb->tstamp if not monotonic"): fq used to assume every timestamp was
-    monotonic. It now consults tstamp_type, spots the mismatch, warns, and
-    falls back to treating the value as monotonic. Pacing still ends up
-    correct, so the log spam is the actual problem.
-    
-    Save tstamp_type before the memset and restore it when encapsulating,
-    next to the hash fields that are already carried over this way. When
-    decapsulating it stays zeroed, which is right: an incoming packet's
-    timestamp is a realtime receive timestamp.
-    
-    Fixes: de799101519a ("net: Add skb_clear_tstamp() to keep the mono delivery_time")
-    Signed-off-by: Ramses de Norre <ramses@well-founded.dev>
-    Reviewed-by: Toke Høiland-Jørgensen <toke@kernel.org>
-    Reviewed-by: Eric Dumazet <edumazet@google.com>
-    Cc: stable@vger.kernel.org
-    Signed-off-by: Jason A. Donenfeld <Jason@zx2c4.com>
-    Cherry-picked-for: https://gitlab.archlinux.org/archlinux/packaging/packages/linux/-/work_items/212
-
-commit 6ac9c0cb071f7cd42e32322fae160c1729b176a2
+commit c3d73970544df0017b5a7002a76a6a34da60f4c3
 Author: Arun R Murthy <arun.r.murthy@intel.com>
 Date:   Tue Sep 15 09:53:00 2026 +0530
 
@@ -429,49 +381,7 @@ Date:   Tue Sep 15 09:53:00 2026 +0530
     Link: https://patch.msgid.link/20260915042300.2201757-1-arun.r.murthy@intel.com
     Cherry-picked-for: https://github.com/zen-kernel/zen-kernel/issues/422
 
-commit 84967922853d85027c5ea9c58d10e3d9b22009f0
-Author: Wentao Guan <guanwentao@uniontech.com>
-Date:   Fri Sep 18 17:09:10 2026 +0800
-
-    cpufreq/amd-pstate: Skip auto_sel write when it already matches the mode
-    
-    Since commit 9dfd13f80c85 ("cpufreq/amd-pstate: Toggle auto_sel in active
-    mode on shared memory systems"), shmem_init_perf() programs
-    AUTONOMOUS_SELECTION_ENABLE unconditionally, including in active mode.
-    
-    Platforms that exclusively support autonomous selection report this field
-    as an Integer of 1, as required by the ACPI specification, instead of as a
-    register descriptor.  cppc_get_reg_val() reads such a field back
-    successfully, but cppc_set_reg_val() rejects the write with -EOPNOTSUPP
-    because the entry is not an ACPI_TYPE_BUFFER.
-    
-    shmem_init_perf() propagates that error, so every amd_pstate_epp_cpu_init()
-    fails, cpufreq_register_driver() ends up with an empty policy list and
-    returns -ENODEV, and amd-pstate refuses to load at all:
-    
-      amd_pstate: failed to set auto_sel, ret: -95
-      amd_pstate: Failed to initialize CPU 0: -95
-      ...
-      amd_pstate: failed to register with return -19
-    
-    Skip the write when the register already holds the value the requested mode
-    needs.  Active and guided mode are fixed on these platforms, which report
-    auto_sel as 1, while passive mode still fails to load on a platform that
-    cannot disable autonomous selection, exactly as it did before the
-    offending commit.
-    
-    Fixes: 9dfd13f80c85 ("cpufreq/amd-pstate: Toggle auto_sel in active mode on shared memory systems")
-    Cc: stable@vger.kernel.org
-    Reviewed-by: K Prateek Nayak <kprateek.nayak@amd.com>
-    Tested-by: K Prateek Nayak <kprateek.nayak@amd.com>
-    Tested-by: LFRon <ronforever@outlook.com>
-    Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
-    Link: https://lore.kernel.org/r/20260918090909.86544-1-guanwentao@uniontech.com
-    Signed-off-by: Mario Limonciello <superm1@kernel.org>
-    (cherry picked from commit b400642c5e93863ec17ea15fcbd3efc81c299531)
-    Cherry-picked-for: https://github.com/CachyOS/linux-cachyos/issues/1001
-
-commit e93468e0030d287fdf3677fde75669a421e010cb
+commit de1dd46175a9b34e73291a319e106d12549b62de
 Author: Peter Jung <admin@ptr1337.dev>
 Date:   Sun Nov 1 09:36:39 2026 +0100
 
@@ -496,7 +406,7 @@ Date:   Sun Nov 1 09:36:39 2026 +0100
     Fixes: 544315e40172 ("HID: logitech-hidpp: move FF initialization to .input_configured()")
     Signed-off-by: Peter Jung <admin@ptr1337.dev>
 
-commit a558a2bbbfc3f9e0c9fd99bf8a04ac6e99953242
+commit 4e48bd10fb22771257a6ff03fa0936d4025228ac
 Author: Rishabh Jain <rishabh.jain1198@gmail.com>
 Date:   Fri Oct 30 12:36:47 2026 -0700
 
@@ -545,211 +455,137 @@ Date:   Fri Oct 30 12:36:47 2026 -0700
     Tested-by: Maciej Zonski <me@zonni.pl>
     Signed-off-by: Rishabh Jain <rishabh.jain1198@gmail.com>
 
-commit 06697f5e15b61987ac86eb2037484dce32faffc0
-Author: Maxime Bélair <maxime.belair@canonical.com>
-Date:   Tue Sep 1 16:07:15 2026 +0200
+commit ce9fe1cd3ac0180e2f208cca2d9926d5a5587898
+Author: M0n7y5 <17201053+M0n7y5@users.noreply.github.com>
+Date:   Sat Nov 14 15:58:52 2026 +0100
 
-    apparmor: convert duplicated dfa transitions to match_char()
+    HID: playstation: Ignore DualSense Bluetooth audio reports as input
     
-    For historical reasons several matchers duplicate the dfa character
-    transition instead of using match_char().
+    Over Bluetooth, input report 0x31 carries controller state or microphone
+    audio, told apart by the low nibble of the byte after the report ID.
+    Audio reports were parsed as controller state, so enabling audio through
+    hidraw produced bogus button, stick and touchpad events. Skip them; they
+    still reach hidraw.
     
-    This is because aa_dfa_match_until() and aa_dfa_matchn_until() were
-    written on a branch that did not yet have match_char(), and copied code
-    from aa_dfa_match(). leftmatch_fb() used the same pattern.
-    
-    When match_char() added support for diff-encoded states, the change was
-    never ported to these copies.
-    
-    match_char() resolves a diff encoded state by using def[state] and
-    retrying the same character, until it reaches a state with a valid
-    transition. The copies instead do a simple `state = def[state];` after
-    the character is consumed, so on a diff encoded state one byte is dropped
-    and the walk continues from the diff parent in the wrong state.
-    
-    This makes an unnamed px/Px/cx/Cx transition resolve to no profile, and
-    exec fails with
-    
-      apparmor="DENIED" operation="exec" info="profile transition not found"
-    
-    Convert the three copies to match_char(). For a dfa with no diff
-    encoded state this is a no-op.
-    
-    This bug is latent until the kernel advertises policy/diff-encode.
-    
-    Closes: https://gitlab.com/apparmor/apparmor/-/work_items/663
-    Fixes: 21f606610502 ("apparmor: improve overlapping domain attachment resolution")
-    Fixes: 031dcc8f4e84f ("apparmor: dfa add support for state differential encoding")
-    Signed-off-by: Maxime Bélair <maxime.belair@canonical.com>
-    Signed-off-by: John Johansen <john.johansen@canonical.com>
+    Fixes: 799b2b533a29 ("HID: playstation: add DualSense Bluetooth support.")
 
-commit 1236df3b85d02ac9fea399bbda0668e50397c5a2
-Author: Rickey Bartlett <subtexel@gmail.com>
-Date:   Mon Aug 24 21:32:20 2026 -0700
+commit 7149b9350136e4c5bf4a7aacaee415138d2ae57c
+Author: Douglas Anderson <dianders@chromium.org>
+Date:   Fri Nov 6 11:38:01 2026 -0800
 
-    PCI: vmd: Flush DMA writes before handling MSI on Meteor Lake
+    kbuild: AutoFDO: Disable Profi (-fno-sample-profile-use-profi)
     
-    Per the Intel Core Ultra Processor Specification Update
-    (ID 792254 of 9/1/2026), the Meteor Lake VMD (8086:7d0b) is affected by an
-    MSI erratum:
+    Starting in Clang 21 (LLVM commit 2fc4a4a9d3a8 ("[Driver][SamplePGO]
+    Enable -fsample-profile-use-profi (#146795)") [1]), the Clang driver
+    automatically passes -mllvm -sample-profile-use-profi whenever
+    -fprofile-sample-use is specified, enabling LLVM's flow-based profile
+    inference algorithm (Profi) by default.
     
-      MTL016: MSI from VMD-Owned Device May Pass Memory Write
+    However, as Rong Xu noted [2], the kernel's AutoFDO implementation uses
+    flow-sensitive discriminators (FS-AFDO), and Profi has known issues with
+    FS-AFDO that degrade runtime performance compared to LLVM's original
+    profile propagation algorithm. In addition, Profi's min-cost max-flow
+    solver (applyFlowInference) can hit pathological compile times (30+
+    minutes or hangs) on certain kernel control-flow graphs when profiles
+    drift slightly or when combined with GCOV [3].
     
-      Problem      When the storage subsystem is configured to operate in RAID
-                   0 or 1 mode, a Message Signaled Interrupt (MSI) from an
-                   Intel® Volume Management Device (Intel® VMD) owned device
-                   may interrupt a core before a previous write from the device
-                   is completed.
+    Pass -fno-sample-profile-use-profi to disable Profi and restore the
+    original profile propagation behavior that kernel AutoFDO was tested
+    with. Guard the flag with clang-min-version 210000 since it was
+    introduced in Clang 21 alongside the default change, whereas
+    CONFIG_AUTOFDO_CLANG supports Clang 17+. Note that cc-option cannot be
+    used to probe for the flag because cc-option invokes Clang with -Werror
+    but without -fprofile-sample-use, causing Clang to fail the probe with
+    -Werror,-Wunused-command-line-argument.
     
-      Workaround   None identified. The VMD MSI interrupt-handler should
-                   initially perform a dummy register read to the MSI initiator
-                   device prior to any writes to ensure proper PCIe ordering.
+    Although SampleProfileUseProfi currently defaults to false in the LLVM
+    backend and is only enabled by the Clang driver, explicitly pass
+    -Cllvm-args=-sample-profile-use-profi=false in RUSTFLAGS_AUTOFDO_CLANG
+    and --mllvm=-sample-profile-use-profi=false in KBUILD_LDFLAGS as well so
+    that C, Rust, and ThinLTO flags remain consistent even if rustc or LLVM
+    defaults change in the future. Unlike the Clang driver flag
+    -fno-sample-profile-use-profi (added in Clang 21), the underlying LLVM
+    -sample-profile-use-profi option was introduced in LLVM 14, which
+    predates the LLVM 17+ requirement of CONFIG_AUTOFDO_CLANG, so no version
+    checks are needed for the Rust or linker flags.
     
-    The VMD can signal its MSI before the posted writes carrying a child
-    device's DMA data have landed in memory. vmd_irq() then demuxes to the
-    child handler while the child's completion queue is not yet coherent, so
-    the handler observes no completion and returns without consuming it. The
-    I/O is only recovered when the block layer timeout expires and polls the
-    queue:
-    
-      nvme nvme0: I/O tag 253 (50fd) QID 1 timeout, completion polled
-    
-    The practical effect is therefore not a lost I/O but a 30 second stall
-    of the entire storage stack, repeated under any sustained read load.
-    
-    This was originally diagnosed and fixed by Kai-Heng Feng in September
-    2024 [1]. That patch used udelay(4); Keith Busch objected that the delay
-    is merely a side effect of the read, and that flushing the pending
-    device-to-host writes is what the erratum actually requires. Kai-Heng
-    agreed to respin with a dummy register read. The thread then stalled on
-    an open question from Manivannan Sadhasivam [2]: whether the read must
-    target the child device (the "MSI initiator" named by the erratum)
-    rather than the VMD, and whether the workaround belongs in the NVMe
-    driver instead. No revision followed, and the erratum has remained
-    unmitigated in mainline since.
-    
-    This implements the flush read Keith asked for, and answers the open
-    question empirically: the read MUST complete at the initiating child
-    device. A read of the VMD's own config BAR was tried first and does not
-    help - it terminates at the VMD and never traverses the downstream
-    link, so it does not order against the child's posted writes (measured:
-    timeout rate unchanged). Reading the initiator's config space does
-    order correctly: per PCIe ordering rules the read completion cannot
-    pass the device's earlier posted writes, so returning from the read
-    guarantees the completion queue entry is visible.
-    
-    The initiator's config address is captured per-IRQ at MSI allocation
-    time from the requesting device, so the hot path adds one config read
-    only on affected parts, and only for vectors owned by a child device.
-    The read is serialized with cfg_lock like all other VMD config access.
-    No NVMe driver change is needed.
-    
-    Measured on a Dell Pro Max 14 MC14250 (Meteor Lake, VMD 8086:7d0b,
-    KIOXIA BG6 512GB, 7.0.0-30-generic). The drive is healthy (46C, 0 media
-    errors, 2% used) and ASPM is disabled on the link with all L1 substates
-    off, so neither ASPM nor APST is involved.
-    
-    Dropping caches and reading 3000 shared libraries, measuring
-    /proc/pressure/io "full" (every task on the system blocked on I/O),
-    with nvme_core.io_timeout=5:
-    
-      unpatched:      round 1  wall 37.4s   full I/O stall 32.6s   timeouts 0
-                      round 2  wall 30.6s   full I/O stall 28.7s   timeouts 1
-                      round 3  wall 30.3s   full I/O stall 27.4s   timeouts 1
-    
-      VMD-BAR read:   round 1  wall 44.8s   full I/O stall 38.6s   timeouts 8
-      (insufficient)  round 2  wall 234.8s  full I/O stall 207.9s  timeouts 37
-                      round 3  wall 3.6s    full I/O stall 0.8s    timeouts 0
-    
-      this patch:     round 1  wall 3.6s    full I/O stall 1.3s    timeouts 0
-                      round 2  wall 3.6s    full I/O stall 1.3s    timeouts 0
-                      round 3  wall 3.6s    full I/O stall 1.4s    timeouts 0
-    
-    Before any workaround, 208 seconds of total-system I/O stall
-    accumulated in the first 13 minutes of uptime, roughly 27% of wall
-    clock. Userspace experiences this as GUI applications taking 30-60+
-    seconds to start while throughput between stalls looks entirely normal
-    (1.9 GB/s QD1) - which is what makes the fault easy to misattribute to
-    ASPM or to the drive.
-    
-    [1] https://lore.kernel.org/20240903025544.286223-1-kai.heng.feng@canonical.com/
-    [2] https://lore.kernel.org/20240913111142.4cgrmirofhhgrbqm@thinkpad/
-    
-    Reported-by: Kai-Heng Feng <kai.heng.feng@canonical.com>
-    Suggested-by: Keith Busch <kbusch@kernel.org>
-    Assisted-by: LLM
-    Signed-off-by: Rickey Bartlett <subtexel@gmail.com>
-    Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-    [bhelgaas: include erratum source and text, update URLs, cc: stable]
-    Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-    Tested-by: Varsh Satti <varsh@varram.me>
-    Acked-by: Keith Busch <kbusch@kernel.org>
     Cc: stable@vger.kernel.org
-    Link: https://patch.msgid.link/20260825043220.9047-1-subtexel@gmail.com
+    Fixes: 315ad8780a12 ("kbuild: Add AutoFDO support for Clang build")
+    Suggested-by: Rong Xu <xur@google.com>
+    Reviewed-by: Rong Xu <xur@google.com>
+    Reviewed-by: Snehasish Kumar <snehasishk@google.com>
+    Link: https://github.com/llvm/llvm-project/commit/2fc4a4a9d3a87a9e11c48ef25522aa17c2a71003 [1]
+    Link: https://lore.kernel.org/r/CAF1bQ=S52KWHopqxksctbBirFEr5Mz1dKKMAoWh-dqLHii3Nig@mail.gmail.com [2]
+    Link: https://github.com/ClangBuiltLinux/linux/issues/2188 [3]
+    Signed-off-by: Douglas Anderson <dianders@chromium.org>
+    Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
+    Reported-by: Han Wang <nesthanwang@google.com>
+    Reported-by: Yabin Cui <yabinc@google.com>
+    Link: https://patch.msgid.link/20261106113800.v2.1.I0b27923381ef34cc99cdf8b65fea2e1bafce6370@changeid
+    Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+    (cherry picked from commit 3df238d7a9f5ac7d78115958fd7a36139f61ca34)
 
-commit 5f35c1ed9a38e5937237e5d04efc3116d726ca8f
-Author: Vladimir Nedoshivin <gvozd188@mail.ru>
-Date:   Fri Sep 11 00:05:39 2026 +0400
+commit a775ce6373535f858e34ea68f2f1187d292bea01
+Author: Yang Wang <kevinyang.wang@amd.com>
+Date:   Tue Aug 18 04:20:08 2026 +0000
 
-    PCI: vmd: Flush DMA writes before handling MSI on Arrow Lake
+    drm/amd/pm: Fix SMU messages after system resume for smu 11.0.x
     
-    Per the Intel Core Ultra Processors (Series 2) Specification Update
-    (ID 834774 of 9/1/2026), the Arrow Lake VMD device 0xad0b is affected by an
-    MSI erratum:
+    SMU 11.0.x can retain an unfinished command across system
+    suspend, causing SMU messages such as RunDcBtc to fail during resume.
     
-      ARL004: MSI from VMD-Owned Device May Pass Memory Write
+    Prepare MP1 for unload for an active system suspend while snapshotting
+    runtime PM state at system-suspend entry to exclude runtime-suspended
+    BACO entries. Restore PMFW context after the normal PSP resume load:
+    the initial centralized load preserves PMFW-before-TMR ordering, and a
+    successful MP1 unload additionally requires the post-TMR context reload.
     
-      Problem      When the storage subsystem is configured to operate in RAID
-                   0 or 1 mode, a Message Signaled Interrupt (MSI) from an
-                   Intel® Volume Management Device (Intel® VMD) owned device
-                   may interrupt a core before a previous write from the device
-                   is completed.
-    
-      Workaround   None identified. The VMD MSI interrupt-handler should
-                   initially perform a dummy register read to the MSI initiator
-                   device prior to any writes to ensure proper PCIe ordering.
-    
-    The existing VMD_FEAT_INTERRUPT_QUIRK implements Intel's documented
-    workaround by issuing a configuration-space read to the MSI initiator
-    before dispatching the interrupt.
-    
-    Enable the existing quirk for 0xad0b as well as 0x7d0b and make the
-    comments describe both MTL016 and ARL004.
-    
-    Tested on an MSI Vector 17 HX AI with Intel VMD 8086:ad0b and an NVMe
-    device behind VMD. With the quirk enabled, the NVMe completion stalls
-    observed without the workaround are no longer reproduced.
-    
-    Link: https://bugs.launchpad.net/bugs/2166325
-    Signed-off-by: Vladimir Nedoshivin <gvozd188@mail.ru>
-    [bhelgaas: include erratum source and text, cc: stable]
-    Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
-    Cc: stable@vger.kernel.org
-    Link: https://patch.msgid.link/20260910200539.10862-1-gvozd188@mail.ru
+    Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/5620
+    Link: https://lists.freedesktop.org/archives/amd-gfx/2026-August/150839.html
+    Link: https://github.com/CachyOS/linux-cachyos/issues/1179
+    Signed-off-by: Yang Wang <kevinyang.wang@amd.com>
+    Reviewed-by: Kenneth Feng <kenneth.feng@amd.com>
 
-commit 3f1d6b739afe6b9d14828d1d35b8f2031e0b5d7b
-Author: Jason Perlow <jperlow@gmail.com>
-Date:   Wed Oct 21 22:52:38 2026 +0530
+commit ed6c4ff6bab4a6fd3c984f396092662def8151f2
+Author: Takashi Iwai <tiwai@suse.de>
+Date:   Wed Nov 18 13:50:23 2026 +0100
 
-    wifi: brcmfmac: map msgbuf RX packet IDs bidirectional
+    ALSA: hda/realtek: Fix regression on Lenovo Legion 16IRX9H
     
-    Commit f0ba5fd51ff2 ("wifi: brcmfmac: Set DMA direction for msgbuf
-    packet IDs") maps the RX packet ID buffers DMA_FROM_DEVICE. The
-    BCM4364 firmware also reads posted RX buffers, so with VT-d
-    translation enabled every such read faults ("PTE Read access is not
-    set") and the firmware crashes and resets in a loop.
+    Lenovo Legion 16IRX9H has the very same PCI SSID (17aa:3842) as the
+    recently added quirk for Lenovo Thinkpad X G2 IAH, but it needs a
+    different qurik.  Although the quirk for Legion 16IRX9H is present,
+    it's not applied because the PCI SSID 17aa:3842 matches at first and
+    the new quirk for Thinkpad X G2 is taken instead.
     
-    Map the RX pool DMA_BIDIRECTIONAL again, as before that commit. TX
-    keeps DMA_TO_DEVICE.
+    As a workaround, put the codec SSID matching (17aa:38cd) for Legion
+    before the conflicting PCI SSID quirk entry.
     
-    Fixes: f0ba5fd51ff2 ("wifi: brcmfmac: Set DMA direction for msgbuf packet IDs")
-    Cc: stable@vger.kernel.org
-    Signed-off-by: Jason Perlow <jperlow@gmail.com>
-    Signed-off-by: Aditya Garg <aditya.garg@linux.dev>
-    Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
-    Link: https://patch.msgid.link/20261021172238.10004-1-aditya.garg@linux.dev
-    Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-    (cherry picked from commit 7ed5dce55fa8393972b1bf2bf5af1c818c5e7dc2)
+    Fixes: f2293e7b2ddd ("ALSA: hda/realtek: Enable all four speaker amps on Lenovo ThinkBook X G2 IAH")
+    Cc: <stable@vger.kernel.org>
+    Closes: https://lore.kernel.org/CAFjFWEjt+DPJ_gM1uTBZ_NoV6-3mi57ArjZ_Qdah2DqY-GCD1w@mail.gmail.com
+    Link: https://patch.msgid.link/20261118125024.1900126-1-tiwai@suse.de
+    Signed-off-by: Takashi Iwai <tiwai@suse.de>
+    (cherry picked from commit 0b4d69e8d2b53907ea8640bf7aa8543ae9e7a0c0)
+
+commit b07fde386db02ac63823210e26d588df5479ecf2
+Author: Richard Nunley <richard.w.nunley@gmail.com>
+Date:   Sun Aug 9 15:30:50 2026 -0500
+
+    Bluetooth: btusb: Add Realtek RTL8821CE device 13d3:3558
+    
+    The IMC Networks Bluetooth controller with USB ID 13d3:3558 uses an
+    RTL8821CE. Without BTUSB_REALTEK, btusb uses generic initialization and
+    does not load the controller firmware. BLE connections then fail before
+    pairing with HCI error 0x3e.
+    
+    Add the device ID to the RTL8821CE table. This enables loading
+    rtl_bt/rtl8821c_fw.bin and rtl_bt/rtl8821c_config.bin, after which a
+    BLE HID keyboard pairs successfully.
+    
+    Signed-off-by: Richard Nunley <richard.w.nunley@gmail.com>
+    Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+    (cherry picked from commit ac043b566ac3e7e27a58a6c9a3411e59466a0658)
 
 ---
 diff --git a/arch/arm/include/asm/mmu_context.h b/arch/arm/include/asm/mmu_context.h
@@ -818,10 +654,10 @@ index df22113db..3b0ed46df 100644
  	/* With PTI, we unconditionally serialize before running user code. */
  	if (cpu_feature_enabled(X86_FEATURE_PTI))
 diff --git a/arch/x86/kernel/cpu/amd.c b/arch/x86/kernel/cpu/amd.c
-index 9edc08b86..9c6c26e2f 100644
+index 0ad06dcc0..2efce3cd4 100644
 --- a/arch/x86/kernel/cpu/amd.c
 +++ b/arch/x86/kernel/cpu/amd.c
-@@ -1049,11 +1049,8 @@ static const struct x86_cpu_id zen5_rdseed_microcode[] = {
+@@ -1049,11 +1049,9 @@ static const struct x86_cpu_id zen5_rdseed_microcode[] = {
  
  static void init_amd_zen5(struct cpuinfo_x86 *c)
  {
@@ -831,15 +667,25 @@ index 9edc08b86..9c6c26e2f 100644
 -		pr_emerg_once("RDSEED32 is broken. Disabling the corresponding CPUID bit.\n");
 -	}
 +	if (!x86_match_min_microcode_rev(zen5_rdseed_microcode))
-+		pr_emerg_once("RDSEED32 is broken. Please update your firmware.\n");
++		pr_emerg_once("RDSEED32 is broken. Please update your firmware.
++");
  
  	if (cpu_has(c, X86_FEATURE_INVLPGB) &&
  	    !cpu_has(c, X86_FEATURE_TLBSYNC_SFW_NO))
-diff --git a/drivers/bluetooth/btusb.c b/drivers/bluetooth/btusb.c
-index ece1fd426..109013b43 100644
---- a/drivers/bluetooth/btusb.c
-+++ b/drivers/bluetooth/btusb.c
-@@ -587,6 +587,8 @@ static const struct usb_device_id quirks_table[] = {
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 2cc28d4af..b72eda73b 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -527,6 +527,8 @@ static const struct usb_device_id quirks_table[] = {
+ 						     BTUSB_WIDEBAND_SPEECH },
+ 	{ USB_DEVICE(0x13d3, 0x3533), .driver_info = BTUSB_REALTEK |
+ 						     BTUSB_WIDEBAND_SPEECH },
++	{ USB_DEVICE(0x13d3, 0x3558), .driver_info = BTUSB_REALTEK |
++						     BTUSB_WIDEBAND_SPEECH },
+ 
+ 	/* Realtek 8822CE Bluetooth devices */
+ 	{ USB_DEVICE(0x0bda, 0xb00c), .driver_info = BTUSB_REALTEK |
+@@ -586,6 +588,8 @@ static const struct usb_device_id quirks_table[] = {
  						     BTUSB_WIDEBAND_SPEECH },
  	{ USB_DEVICE(0x13d3, 0x3612), .driver_info = BTUSB_REALTEK |
  						     BTUSB_WIDEBAND_SPEECH },
@@ -848,7 +694,7 @@ index ece1fd426..109013b43 100644
  	{ USB_DEVICE(0x0489, 0xe122), .driver_info = BTUSB_REALTEK |
  						     BTUSB_WIDEBAND_SPEECH },
  
-@@ -717,6 +719,8 @@ static const struct usb_device_id quirks_table[] = {
+@@ -712,6 +716,8 @@ static const struct usb_device_id quirks_table[] = {
  	{ USB_DEVICE(0x13d3, 0x3596), .driver_info = BTUSB_MEDIATEK |
  						     BTUSB_WIDEBAND_SPEECH },
  	/* MediaTek MT7922 Bluetooth devices */
@@ -857,6 +703,149 @@ index ece1fd426..109013b43 100644
  	{ USB_DEVICE(0x13d3, 0x3585), .driver_info = BTUSB_MEDIATEK |
  						     BTUSB_WIDEBAND_SPEECH },
  	{ USB_DEVICE(0x13d3, 0x3610), .driver_info = BTUSB_MEDIATEK |
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+index 45624e5f0..adbdeaaa8 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+@@ -864,6 +864,8 @@ struct amdgpu_device {
+ 
+ 	/* s3/s4 mask */
+ 	bool                            in_suspend;
++	/* runtime PM state snapshot at system-suspend entry */
++	bool				in_runpm_at_suspend;
+ 	bool				in_s3;
+ 	bool				in_s4;
+ 	bool				in_s0ix;
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+index 94a733f0c..78fe64473 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -2615,10 +2615,15 @@ static int amdgpu_pmops_prepare(struct device *dev)
+ 	struct drm_device *drm_dev = dev_get_drvdata(dev);
+ 	struct amdgpu_device *adev = drm_to_adev(drm_dev);
+ 
++	adev->in_runpm_at_suspend = false;
++
+ 	/* device maybe not resumed here, return immediately in this case */
+ 	if (adev->in_s4 && adev->in_suspend)
+ 		return 0;
+ 
++	/* System PM can change runtime PM state after this callback. */
++	adev->in_runpm_at_suspend = pm_runtime_suspended(dev);
++
+ 	/* Return a positive number here so
+ 	 * DPM_FLAG_SMART_SUSPEND works properly
+ 	 */
+@@ -2637,7 +2642,11 @@ static int amdgpu_pmops_prepare(struct device *dev)
+ 
+ static void amdgpu_pmops_complete(struct device *dev)
+ {
+-	amdgpu_device_complete(dev_get_drvdata(dev));
++	struct drm_device *drm_dev = dev_get_drvdata(dev);
++	struct amdgpu_device *adev = drm_to_adev(drm_dev);
++
++	amdgpu_device_complete(drm_dev);
++	adev->in_runpm_at_suspend = false;
+ }
+ 
+ static int amdgpu_pmops_suspend(struct device *dev)
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
+index 42adc8e73..4b49e2b4a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.c
+@@ -3518,11 +3518,18 @@ static int psp_load_non_psp_fw(struct psp_context *psp)
+ 	struct amdgpu_firmware_info *ucode;
+ 	struct amdgpu_device *adev = psp->adev;
+ 
+-	if (psp->autoload_supported &&
+-	    !psp->pmfw_centralized_cstate_management) {
++	/*
++	 * NOTE: The centralized PMFW load in psp_hw_start() must precede
++	 * TMR setup. A successful MP1 unload also requires PMFW context
++	 * recovery after TMR, so reload it for this transaction here.
++	 */
++	if (psp->smu_fw_post_tmr_reload ||
++	    (psp->autoload_supported &&
++	     !psp->pmfw_centralized_cstate_management)) {
+ 		ret = psp_load_smu_fw(psp);
+ 		if (ret)
+ 			return ret;
++		psp->smu_fw_post_tmr_reload = false;
+ 	}
+ 
+ 	/* Load P2S table first if it's available */
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h
+index d80c85793..540077b9f 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_psp.h
+@@ -443,6 +443,8 @@ struct psp_context {
+ 	bool				boot_time_tmr;
+ 	/* flag to mark whether df cstate management centralized to PMFW */
+ 	bool				pmfw_centralized_cstate_management;
++	/* SMC firmware reload required after TMR during system resume */
++	bool				smu_fw_post_tmr_reload;
+ 
+ 	/* xgmi ta firmware and buffer */
+ 	const struct firmware		*ta_fw;
+diff --git a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
+index 9e70a0f3a..ae050bf12 100644
+--- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
++++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
+@@ -2170,12 +2170,38 @@ static int smu_smc_hw_cleanup(struct smu_context *smu)
+ static int smu_reset_mp1_state(struct smu_context *smu)
+ {
+ 	struct amdgpu_device *adev = smu->adev;
+-	int ret = 0;
++	u32 mp1_version = amdgpu_ip_version(adev, MP1_HWIP, 0);
++	bool needs_mp1_unload;
++	int ret;
+ 
+-	if ((!adev->in_runpm) && (!adev->in_suspend) &&
+-		(!amdgpu_in_reset(adev)) && !smu->is_apu &&
+-			amdgpu_ip_version(adev, MP1_HWIP, 0) >= IP_VERSION(13, 0, 0))
+-		ret = smu_set_mp1_state(smu, PP_MP1_STATE_UNLOAD);
++	if (adev->in_runpm || amdgpu_in_reset(adev) || smu->is_apu)
++		return 0;
++
++	switch (mp1_version) {
++	case IP_VERSION(11, 0, 7):
++	case IP_VERSION(11, 0, 11):
++	case IP_VERSION(11, 0, 12):
++	case IP_VERSION(11, 0, 13):
++		/*
++		 * Prepare MP1 only for an active system-suspend entry.
++		 * BACO retains the SMU firmware across runtime suspend.
++		 */
++		needs_mp1_unload = adev->in_suspend &&
++			!adev->in_runpm_at_suspend &&
++			adev->mp1_state != PP_MP1_STATE_UNLOAD;
++		break;
++	default:
++		needs_mp1_unload = !adev->in_suspend &&
++			mp1_version >= IP_VERSION(13, 0, 0);
++		break;
++	}
++
++	if (!needs_mp1_unload)
++		return 0;
++
++	ret = smu_set_mp1_state(smu, PP_MP1_STATE_UNLOAD);
++	if (!ret && adev->in_suspend)
++		adev->psp.smu_fw_post_tmr_reload = true;
+ 
+ 	return ret;
+ }
+@@ -2265,6 +2291,10 @@ static int smu_suspend(struct amdgpu_ip_block *ip_block)
+ 	if (ret)
+ 		return ret;
+ 
++	ret = smu_reset_mp1_state(smu);
++	if (ret)
++		return ret;
++
+ 	smu->watermarks_bitmap &= ~(WATERMARKS_LOADED);
+ 
+ 	smu_set_gfx_cgpg(smu, false);
 diff --git a/drivers/gpu/drm/gud/gud_connector.c b/drivers/gpu/drm/gud/gud_connector.c
 index 8141c3a1e..5c0065c87 100644
 --- a/drivers/gpu/drm/gud/gud_connector.c
@@ -876,7 +865,7 @@ index 8141c3a1e..5c0065c87 100644
  	}
  
 diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
-index 3152122e6..26c4535e7 100644
+index d79b6367c..28cc65fd7 100644
 --- a/drivers/gpu/drm/i915/display/intel_dp.c
 +++ b/drivers/gpu/drm/i915/display/intel_dp.c
 @@ -4785,6 +4785,38 @@ intel_edp_set_sink_rates(struct intel_dp *intel_dp)
@@ -965,7 +954,7 @@ index e91e5cdca..a0361f823 100644
  		return false;
  
 diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index 9646380fe..4269ca8ba 100644
+index 27d83b8bb..7ff9217ce 100644
 --- a/drivers/hid/hid-logitech-hidpp.c
 +++ b/drivers/hid/hid-logitech-hidpp.c
 @@ -214,6 +214,8 @@ struct hidpp_device {
@@ -1029,6 +1018,31 @@ index 9646380fe..4269ca8ba 100644
  	/* Now export the actual inputs and hidraw nodes to the world */
  	hid_device_io_stop(hdev);
  	ret = hid_connect(hdev, connect_mask);
+diff --git a/drivers/hid/hid-playstation.c b/drivers/hid/hid-playstation.c
+index f9dc9378c..53c8ac236 100644
+--- a/drivers/hid/hid-playstation.c
++++ b/drivers/hid/hid-playstation.c
+@@ -82,6 +82,8 @@ struct ps_led_info {
+ #define DS_INPUT_REPORT_USB_SIZE		64
+ #define DS_INPUT_REPORT_BT			0x31
+ #define DS_INPUT_REPORT_BT_SIZE			78
++#define DS_INPUT_REPORT_BT_TYPE			GENMASK(3, 0)
++#define DS_INPUT_REPORT_BT_TYPE_AUDIO		0x2
+ #define DS_OUTPUT_REPORT_USB			0x02
+ #define DS_OUTPUT_REPORT_USB_SIZE		63
+ #define DS_OUTPUT_REPORT_BT			0x31
+@@ -1463,6 +1465,11 @@ static int dualsense_parse_report(struct ps_device *ps_dev, struct hid_report *r
+ 			return -EILSEQ;
+ 		}
+ 
++		/* Report 0x31 also carries microphone audio, which is not input. */
++		if (FIELD_GET(DS_INPUT_REPORT_BT_TYPE, data[1]) ==
++		    DS_INPUT_REPORT_BT_TYPE_AUDIO)
++			return 0;
++
+ 		ds_report = (struct dualsense_input_report *)&data[2];
+ 	} else {
+ 		hid_err(hdev, "Unhandled reportID=%d\n", report->id);
 diff --git a/drivers/i2c/i2c-core-acpi.c b/drivers/i2c/i2c-core-acpi.c
 index 37d1309e9..dffeec6bd 100644
 --- a/drivers/i2c/i2c-core-acpi.c
@@ -1041,19 +1055,6 @@ index 37d1309e9..dffeec6bd 100644
  	{ "DLL0945", 0 },
  	{ "ELAN0678", 0 },
  	{ "ELAN06FA", 0 },
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
-index 069ba7016..ff47d4827 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
-@@ -1639,7 +1639,7 @@ int brcmf_proto_msgbuf_attach(struct brcmf_pub *drvr)
- 	if (!msgbuf->tx_pktids)
- 		goto fail;
- 	msgbuf->rx_pktids = brcmf_msgbuf_init_pktids(NR_RX_PKTIDS,
--						     DMA_FROM_DEVICE);
-+						     DMA_BIDIRECTIONAL);
- 	if (!msgbuf->rx_pktids)
- 		goto fail;
- 
 diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
 index 3a4c8fda6..a007acbe7 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
@@ -1113,42 +1114,11 @@ index 276768f47..2e1df746f 100644
  	if (tbuf[1] != USB_DT_STRING)
  		dev_dbg(&dev->dev,
  			"wrong descriptor type %02x for string %d (\"%s\")\n",
-diff --git a/drivers/usb/host/pci-quirks.c b/drivers/usb/host/pci-quirks.c
-index 0404489c2..2b12a35e6 100644
---- a/drivers/usb/host/pci-quirks.c
-+++ b/drivers/usb/host/pci-quirks.c
-@@ -1193,10 +1193,11 @@ static void quirk_usb_handoff_xhci(struct pci_dev *pdev)
- 			 && pdev->device == 0x0014)) {
- 		val = (val | XHCI_HC_OS_OWNED) & ~XHCI_HC_BIOS_OWNED;
- 		writel(val, base + ext_cap_offset);
--	}
--
--	/* If the BIOS owns the HC, signal that the OS wants it, and wait */
--	if (val & XHCI_HC_BIOS_OWNED) {
-+	} else {
-+		/*
-+		 * Perform the standard handoff and leave OS ownership set to
-+		 * keep the BIOS at bay during subsequent suspends.
-+		 */
- 		writel(val | XHCI_HC_OS_OWNED, base + ext_cap_offset);
- 
- 		/* Wait for 1 second with 10 microsecond polling interval */
-@@ -1208,7 +1209,9 @@ static void quirk_usb_handoff_xhci(struct pci_dev *pdev)
- 			dev_warn(&pdev->dev,
- 				 "xHCI BIOS handoff failed (BIOS bug ?) %08x\n",
- 				 val);
--			writel(val & ~XHCI_HC_BIOS_OWNED, base + ext_cap_offset);
-+			writel((val | XHCI_HC_OS_OWNED) &
-+			       ~XHCI_HC_BIOS_OWNED,
-+			       base + ext_cap_offset);
- 		}
- 	}
- 
 diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index 2d5e76878..b422c06a7 100644
+index 8a985486a..48415655c 100644
 --- a/include/linux/perf_event.h
 +++ b/include/linux/perf_event.h
-@@ -1616,7 +1616,7 @@ static inline void perf_event_task_migrate(struct task_struct *task)
+@@ -1638,7 +1638,7 @@ static inline void perf_event_task_migrate(struct task_struct *task)
  		task->sched_migrated = 1;
  }
  
@@ -1300,10 +1270,10 @@ index 82825e775..ce83fc743 100644
  	if (vtime_accounting_enabled_this_cpu())
  		vtime_task_switch_generic(prev);
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 5d38537dd..7563d55d1 100644
+index b81f957bb..c2e5490ed 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -5097,7 +5097,7 @@ static inline void prepare_task(struct task_struct *next)
+@@ -5102,7 +5102,7 @@ static inline void prepare_task(struct task_struct *next)
  	WRITE_ONCE(next->on_cpu, 1);
  }
  
@@ -1312,7 +1282,7 @@ index 5d38537dd..7563d55d1 100644
  {
  	/*
  	 * This must be the very last reference to @prev from this CPU. After
-@@ -5141,7 +5141,7 @@ static void zap_balance_callbacks(struct rq *rq)
+@@ -5146,7 +5146,7 @@ static void zap_balance_callbacks(struct rq *rq)
  	rq->balance_callback = found ? &balance_push_callback : NULL;
  }
  
@@ -1321,7 +1291,7 @@ index 5d38537dd..7563d55d1 100644
  {
  	void (*func)(struct rq *rq);
  	struct balance_callback *next;
-@@ -5176,7 +5176,7 @@ struct balance_callback balance_push_callback = {
+@@ -5181,7 +5181,7 @@ struct balance_callback balance_push_callback = {
  	.func = balance_push,
  };
  
@@ -1330,7 +1300,7 @@ index 5d38537dd..7563d55d1 100644
  __splice_balance_callbacks(struct rq *rq, bool split)
  {
  	struct balance_callback *head = rq->balance_callback;
-@@ -5250,7 +5250,7 @@ prepare_lock_switch(struct rq *rq, struct task_struct *next, struct rq_flags *rf
+@@ -5255,7 +5255,7 @@ prepare_lock_switch(struct rq *rq, struct task_struct *next, struct rq_flags *rf
  	__acquire(__rq_lockp(this_rq()));
  }
  
@@ -1339,7 +1309,7 @@ index 5d38537dd..7563d55d1 100644
  	__releases(__rq_lockp(rq))
  {
  	/*
-@@ -5284,7 +5284,7 @@ static inline void kmap_local_sched_out(void)
+@@ -5289,7 +5289,7 @@ static inline void kmap_local_sched_out(void)
  #endif
  }
  
@@ -1348,7 +1318,7 @@ index 5d38537dd..7563d55d1 100644
  {
  #ifdef CONFIG_KMAP_LOCAL
  	if (unlikely(current->kmap_ctrl.idx))
-@@ -5338,7 +5338,7 @@ prepare_task_switch(struct rq *rq, struct task_struct *prev,
+@@ -5343,7 +5343,7 @@ prepare_task_switch(struct rq *rq, struct task_struct *prev,
   * past. 'prev == current' is still correct but we need to recalculate this_rq
   * because prev may have moved to another CPU.
   */
@@ -1358,10 +1328,10 @@ index 5d38537dd..7563d55d1 100644
  {
  	struct rq *rq = this_rq();
 diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 9d657f70c..e413fdc70 100644
+index 018f9fb97..9edb65d15 100644
 --- a/kernel/sched/fair.c
 +++ b/kernel/sched/fair.c
-@@ -13827,12 +13827,15 @@ redo:
+@@ -13842,12 +13842,15 @@ redo:
  		 * still unbalanced. ld_moved simply stays zero, so it is
  		 * correctly treated as an imbalance.
  		 */
@@ -1380,10 +1350,10 @@ index 9d657f70c..e413fdc70 100644
  		 * cur_ld_moved - load moved in current iteration
  		 * ld_moved     - cumulative load moved across iterations
 diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 87750d280..efd96e9ff 100644
+index 768f790f5..f277bb1bd 100644
 --- a/kernel/sched/sched.h
 +++ b/kernel/sched/sched.h
-@@ -1481,12 +1481,12 @@ static inline struct cpumask *sched_group_span(struct sched_group *sg);
+@@ -1483,12 +1483,12 @@ static inline struct cpumask *sched_group_span(struct sched_group *sg);
  
  DECLARE_STATIC_KEY_FALSE(__sched_core_enabled);
  
@@ -1398,7 +1368,7 @@ index 87750d280..efd96e9ff 100644
  {
  	return !static_branch_unlikely(&__sched_core_enabled);
  }
-@@ -1495,7 +1495,7 @@ static inline bool sched_core_disabled(void)
+@@ -1497,7 +1497,7 @@ static inline bool sched_core_disabled(void)
   * Be careful with this function; not for general use. The return value isn't
   * stable unless you actually hold a relevant rq->__lock.
   */
@@ -1407,7 +1377,7 @@ index 87750d280..efd96e9ff 100644
  {
  	if (sched_core_enabled(rq))
  		return &rq->core->__lock;
-@@ -1503,7 +1503,7 @@ static inline raw_spinlock_t *rq_lockp(struct rq *rq)
+@@ -1505,7 +1505,7 @@ static inline raw_spinlock_t *rq_lockp(struct rq *rq)
  	return &rq->__lock;
  }
  
@@ -1416,7 +1386,7 @@ index 87750d280..efd96e9ff 100644
  	__returns_ctx_lock(rq_lockp(rq)) /* alias them */
  {
  	if (rq->core_enabled)
-@@ -1606,12 +1606,12 @@ static inline bool sched_core_disabled(void)
+@@ -1627,12 +1627,12 @@ static inline bool sched_core_disabled(void)
  	return true;
  }
  
@@ -1431,7 +1401,7 @@ index 87750d280..efd96e9ff 100644
  	__returns_ctx_lock(rq_lockp(rq)) /* alias them */
  {
  	return &rq->__lock;
-@@ -1671,33 +1671,33 @@ extern void raw_spin_rq_lock_nested(struct rq *rq, int subclass)
+@@ -1692,33 +1692,33 @@ extern void raw_spin_rq_lock_nested(struct rq *rq, int subclass)
  extern bool raw_spin_rq_trylock(struct rq *rq)
  	__cond_acquires(true, __rq_lockp(rq));
  
@@ -1470,7 +1440,7 @@ index 87750d280..efd96e9ff 100644
  	__acquires(__rq_lockp(rq))
  {
  	unsigned long flags;
-@@ -1708,7 +1708,7 @@ static inline unsigned long _raw_spin_rq_lock_irqsave(struct rq *rq)
+@@ -1729,7 +1729,7 @@ static inline unsigned long _raw_spin_rq_lock_irqsave(struct rq *rq)
  	return flags;
  }
  
@@ -1479,246 +1449,40 @@ index 87750d280..efd96e9ff 100644
  	__releases(__rq_lockp(rq))
  {
  	raw_spin_rq_unlock(rq);
-diff --git a/mm/slub.c b/mm/slub.c
-index 544cff397..a0f0bdc1e 100644
---- a/mm/slub.c
-+++ b/mm/slub.c
-@@ -422,6 +422,7 @@ struct node_barn {
- 	spinlock_t lock;
- 	struct list_head sheaves_full;
- 	struct list_head sheaves_empty;
-+	struct slab_sheaf *sheaf_partial;
- 	unsigned int nr_full;
- 	unsigned int nr_empty;
- };
-@@ -3298,6 +3299,7 @@ static void barn_init(struct node_barn *barn)
- 	spin_lock_init(&barn->lock);
- 	INIT_LIST_HEAD(&barn->sheaves_full);
- 	INIT_LIST_HEAD(&barn->sheaves_empty);
-+	barn->sheaf_partial = NULL;
- 	barn->nr_full = 0;
- 	barn->nr_empty = 0;
- }
-@@ -3315,6 +3317,10 @@ static void barn_shrink(struct kmem_cache *s, struct node_barn *barn)
- 	barn->nr_full = 0;
- 	list_splice_init(&barn->sheaves_empty, &empty_list);
- 	barn->nr_empty = 0;
-+	if (barn->sheaf_partial) {
-+		list_add(&barn->sheaf_partial->barn_list, &full_list);
-+		barn->sheaf_partial = NULL;
-+	}
+diff --git a/scripts/Makefile.autofdo b/scripts/Makefile.autofdo
+index 32c18df23..f53127118 100644
+--- a/scripts/Makefile.autofdo
++++ b/scripts/Makefile.autofdo
+@@ -13,13 +13,16 @@ endif
+ ifdef CLANG_AUTOFDO_PROFILE
+   CFLAGS_AUTOFDO_CLANG += -fprofile-sample-use=$(CLANG_AUTOFDO_PROFILE) -ffunction-sections
+   CFLAGS_AUTOFDO_CLANG += -fsplit-machine-functions
++  CFLAGS_AUTOFDO_CLANG += $(if $(call clang-min-version,210000),-fno-sample-profile-use-profi)
+   RUSTFLAGS_AUTOFDO_CLANG += $(if $(call rustc-min-version,110000),-Cprofile-sample-use,-Zprofile-sample-use)=$(CLANG_AUTOFDO_PROFILE) -Zfunction-sections=y
+   RUSTFLAGS_AUTOFDO_CLANG += -Cllvm-args=-split-machine-functions
++  RUSTFLAGS_AUTOFDO_CLANG += -Cllvm-args=-sample-profile-use-profi=false
+ endif
  
- 	spin_unlock_irqrestore(&barn->lock, flags);
- 
-@@ -5073,12 +5079,87 @@ void *kmem_cache_alloc_node_noprof(struct kmem_cache *s, gfp_t gfpflags, int nod
- }
- EXPORT_SYMBOL(kmem_cache_alloc_node_noprof);
- 
-+/*
-+ * Refill @sheaf from the barn: from its partial sheaf first, then from its full
-+ * sheaves. A sheaf that objects were copied from stays in the barn as the
-+ * partial sheaf if it still holds objects, or goes on the empty list if it is
-+ * empty.
-+ *
-+ * Returns true if the sheaf is now full, at s->sheaf_capacity.
-+ * Returns false if the sheaf is still not full.
-+ */
-+static bool refill_sheaf_from_barn(struct kmem_cache *s,
-+				   struct slab_sheaf *sheaf)
-+{
-+	struct node_barn *barn = get_barn(s);
-+	struct slab_sheaf *src;
-+	unsigned int to_move;
-+	unsigned long flags;
-+
-+	if (!barn)
-+		return false;
-+
-+	if (!data_race(barn->nr_full) && !data_race(barn->sheaf_partial))
-+		return false;
-+
-+	spin_lock_irqsave(&barn->lock, flags);
-+
-+	/*
-+	 * The partial sheaf can hold fewer objects than @sheaf needs to
-+	 * reach capacity, and a sheaf on the full list is not necessarily
-+	 * full (see the comment in rcu_free_sheaf()), so keep taking from
-+	 * the barn until @sheaf is full or nothing is left.
-+	 */
-+	while (sheaf->size < s->sheaf_capacity) {
-+		src = barn->sheaf_partial;
-+		barn->sheaf_partial = NULL;
-+		if (!src) {
-+			if (!barn->nr_full)
-+				break;
-+			src = list_first_entry(&barn->sheaves_full,
-+					       struct slab_sheaf, barn_list);
-+			list_del(&src->barn_list);
-+			barn->nr_full--;
-+		}
-+
-+		to_move = min(s->sheaf_capacity - sheaf->size, src->size);
-+		src->size -= to_move;
-+		memcpy(&sheaf->objects[sheaf->size], &src->objects[src->size],
-+		       to_move * sizeof(void *));
-+		sheaf->size += to_move;
-+
-+		if (src->size) {
-+			barn->sheaf_partial = src;
-+		} else {
-+			/*
-+			 * No empty-limit check: the sheaf put on the empty list
-+			 * was already in the barn, so the barn holds no more
-+			 * sheaves than before. barn_replace_empty_sheaf() skips
-+			 * the check for the same reason.
-+			 */
-+			list_add(&src->barn_list, &barn->sheaves_empty);
-+			barn->nr_empty++;
-+		}
-+	}
-+
-+	spin_unlock_irqrestore(&barn->lock, flags);
-+
-+	if (sheaf->size < s->sheaf_capacity)
-+		return false;
-+
-+	stat(s, BARN_GET);
-+	return true;
-+}
-+
- static int __prefill_sheaf_pfmemalloc(struct kmem_cache *s,
- 				      struct slab_sheaf *sheaf, gfp_t gfp)
- {
- 	gfp_t gfp_nomemalloc;
- 	int ret;
- 
-+	if (refill_sheaf_from_barn(s, sheaf))
-+		return 0;
-+
- 	gfp_nomemalloc = gfp | __GFP_NOMEMALLOC;
- 	if (gfp_pfmemalloc_allowed(gfp))
- 		gfp_nomemalloc |= __GFP_NOWARN;
-diff --git a/security/apparmor/match.c b/security/apparmor/match.c
-index ca30a4292..a3361d3db 100644
---- a/security/apparmor/match.c
-+++ b/security/apparmor/match.c
-@@ -613,7 +613,7 @@ aa_state_t aa_dfa_match_until(const struct aa_dfa *dfa, aa_state_t start,
- 	u32 *next = NEXT_TABLE(dfa);
- 	u32 *check = CHECK_TABLE(dfa);
- 	u32 *accept = ACCEPT_TABLE(dfa);
--	aa_state_t state = start, pos;
-+	aa_state_t state = start;
- 
- 	if (state == DFA_NOMATCH)
- 		return DFA_NOMATCH;
-@@ -624,22 +624,18 @@ aa_state_t aa_dfa_match_until(const struct aa_dfa *dfa, aa_state_t start,
- 		u8 *equiv = EQUIV_TABLE(dfa);
- 		/* default is direct to next state */
- 		while (*str) {
--			pos = base_idx(base[state]) + equiv[(u8) *str++];
--			if (check[pos] == state)
--				state = next[pos];
--			else
--				state = def[state];
-+			u8 c = equiv[(u8) *str++];
-+
-+			match_char(state, def, base, next, check, c);
- 			if (accept[state])
- 				break;
- 		}
- 	} else {
- 		/* default is direct to next state */
- 		while (*str) {
--			pos = base_idx(base[state]) + (u8) *str++;
--			if (check[pos] == state)
--				state = next[pos];
--			else
--				state = def[state];
-+			u8 c = (u8) *str++;
-+
-+			match_char(state, def, base, next, check, c);
- 			if (accept[state])
- 				break;
- 		}
-@@ -674,7 +670,7 @@ aa_state_t aa_dfa_matchn_until(const struct aa_dfa *dfa, aa_state_t start,
- 	u32 *next = NEXT_TABLE(dfa);
- 	u32 *check = CHECK_TABLE(dfa);
- 	u32 *accept = ACCEPT_TABLE(dfa);
--	aa_state_t state = start, pos;
-+	aa_state_t state = start;
- 
- 	*retpos = NULL;
- 	if (state == DFA_NOMATCH)
-@@ -686,22 +682,18 @@ aa_state_t aa_dfa_matchn_until(const struct aa_dfa *dfa, aa_state_t start,
- 		u8 *equiv = EQUIV_TABLE(dfa);
- 		/* default is direct to next state */
- 		for (; n; n--) {
--			pos = base_idx(base[state]) + equiv[(u8) *str++];
--			if (check[pos] == state)
--				state = next[pos];
--			else
--				state = def[state];
-+			u8 c = equiv[(u8) *str++];
-+
-+			match_char(state, def, base, next, check, c);
- 			if (accept[state])
- 				break;
- 		}
- 	} else {
- 		/* default is direct to next state */
- 		for (; n; n--) {
--			pos = base_idx(base[state]) + (u8) *str++;
--			if (check[pos] == state)
--				state = next[pos];
--			else
--				state = def[state];
-+			u8 c = (u8) *str++;
-+
-+			match_char(state, def, base, next, check, c);
- 			if (accept[state])
- 				break;
- 		}
-@@ -750,7 +742,7 @@ static aa_state_t leftmatch_fb(const struct aa_dfa *dfa, aa_state_t start,
- 	u32 *base = BASE_TABLE(dfa);
- 	u32 *next = NEXT_TABLE(dfa);
- 	u32 *check = CHECK_TABLE(dfa);
--	aa_state_t state = start, pos;
-+	aa_state_t state = start;
- 
- 	AA_BUG(!dfa);
- 	AA_BUG(!str);
-@@ -768,13 +760,10 @@ static aa_state_t leftmatch_fb(const struct aa_dfa *dfa, aa_state_t start,
- 		/* default is direct to next state */
- 		while (*str) {
- 			unsigned int adjust;
-+			u8 c = equiv[(u8) *str++];
- 
- 			wb->history[wb->pos] = state;
--			pos = base_idx(base[state]) + equiv[(u8) *str++];
--			if (check[pos] == state)
--				state = next[pos];
--			else
--				state = def[state];
-+			match_char(state, def, base, next, check, c);
- 			if (is_loop(wb, state, &adjust)) {
- 				state = aa_dfa_match(dfa, state, str);
- 				*count -= adjust;
-@@ -787,13 +776,10 @@ static aa_state_t leftmatch_fb(const struct aa_dfa *dfa, aa_state_t start,
- 		/* default is direct to next state */
- 		while (*str) {
- 			unsigned int adjust;
-+			u8 c = (u8) *str++;
- 
- 			wb->history[wb->pos] = state;
--			pos = base_idx(base[state]) + (u8) *str++;
--			if (check[pos] == state)
--				state = next[pos];
--			else
--				state = def[state];
-+			match_char(state, def, base, next, check, c);
- 			if (is_loop(wb, state, &adjust)) {
- 				state = aa_dfa_match(dfa, state, str);
- 				*count -= adjust;
+ ifdef CONFIG_LTO_CLANG_THIN
+   ifdef CLANG_AUTOFDO_PROFILE
+     KBUILD_LDFLAGS += --lto-sample-profile=$(CLANG_AUTOFDO_PROFILE)
++    KBUILD_LDFLAGS += --mllvm=-sample-profile-use-profi=false
+   endif
+   KBUILD_LDFLAGS += --mllvm=-enable-fs-discriminator=true --mllvm=-improved-fs-discriminator=true -plugin-opt=thinlto
+   KBUILD_LDFLAGS += $(call ld-option,-plugin-opt=-function-splitting=all,-plugin-opt=-split-machine-functions)
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index c9b75def6..acfd3585c 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -8345,6 +8345,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x17aa, 0x3827, "Ideapad S740", ALC285_FIXUP_IDEAPAD_S740_COEF),
+ 	SND_PCI_QUIRK(0x17aa, 0x3834, "Lenovo IdeaPad Slim 9i 14ITL5", ALC287_FIXUP_YOGA7_14ITL_SPEAKERS),
+ 	SND_PCI_QUIRK(0x17aa, 0x383d, "Legion Y9000X 2019", ALC285_FIXUP_LEGION_Y9000X_SPEAKERS),
++	/* Legion 16IRX9H shares PCI SSID 17aa:3842 with Thinkpad X G2 below */
++	HDA_CODEC_QUIRK(0x17aa, 0x38cd, "Lenovo Legion 16IRX9H", ALC287_FIXUP_TAS2781_I2C),
+ 	SND_PCI_QUIRK(0x17aa, 0x3842, "ThinkBook X G2 IAH", ALC287_FIXUP_MG_RTKC_CSAMP_CS35L41_I2C_4_THINKPAD),
+ 	SND_PCI_QUIRK(0x17aa, 0x3843, "Lenovo Yoga 9i / Yoga Book 9i", ALC287_FIXUP_LENOVO_YOGA_BOOK_9I),
+ 	/* Yoga Pro 7 14IMH9 shares PCI SSID 17aa:3847 with Legion 7 16ACHG6;
 diff --git a/sound/soc/intel/boards/sof_sdw.c b/sound/soc/intel/boards/sof_sdw.c
 index 72fe013ff..60b4d868a 100644
 --- a/sound/soc/intel/boards/sof_sdw.c
