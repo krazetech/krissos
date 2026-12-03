@@ -54,7 +54,7 @@ PanelWindow {
     readonly property var accountActions: [
         ["user", Tr.t("Change account settings"), () => { close(); SettingsPages.open("users"); }],
         ["lock", Tr.t("Lock"), () => { close(); Desktop.locked = true; }],
-        ["signout", Tr.t("Sign out"), () => Qt.quit()],
+        ["signout", Tr.t("Sign out"), () => Quickshell.execDetached(["kriss-shell", "signout"])],
         ["users", Tr.t("Switch user"), () => { close(); Quickshell.execDetached(["kriss-shell", "switch-user"]); }]
     ].concat(isGuest ? [] : [[guestOn ? "check" : "plus", guestOn ? Tr.t("Turn off the guest account") : Tr.t("Turn on the guest account"),
         () => { guestSwitch.command = ["pkexec", "kriss", "guest", guestOn ? "off" : "on"]; guestSwitch.running = true; }]])
@@ -80,8 +80,7 @@ PanelWindow {
         ["sleep", Tr.t("Sleep"), () => { close(); Quickshell.execDetached(["systemctl", "suspend"]); }, "suspend;tidur;gantung"],
         ["restart", Tr.t("Restart"), () => Quickshell.execDetached(["systemctl", "reboot"]), "reboot;mula semula;but semula"],
         ["power", Tr.t("Shut down"), () => Quickshell.execDetached(["systemctl", "poweroff"]), "shutdown;power off;turn off;tutup;matikan"],
-        // Quitting the shell cleanly ends the session (see kriss-shell).
-        ["signout", Tr.t("Sign out"), () => Qt.quit(), "log out;logout;sign off;log keluar;daftar keluar"],
+        ["signout", Tr.t("Sign out"), () => Quickshell.execDetached(["kriss-shell", "signout"]), "log out;logout;sign off;log keluar;daftar keluar"],
         ["users", Tr.t("Switch user"), () => { close(); Quickshell.execDetached(["kriss-shell", "switch-user"]); }, "switch user;change user;other user;tukar pengguna;pengguna lain"],
         ["sun", Tr.t("Quick settings"), () => { close(); Desktop.quickOpen = true; }, "wifi;volume;brightness;tetapan pantas;kecerahan"],
         ["bell", Tr.t("Notifications"), () => { close(); Desktop.notificationsOpen = true; }, "notification centre;pemberitahuan"],
