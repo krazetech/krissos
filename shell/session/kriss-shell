@@ -44,10 +44,13 @@
 #                          clipboard; region opens the snipping bar (Windows+Shift+S), area a
 #                          dragged box straight away
 #   kriss-shell record     start or stop a screen recording (Windows+Alt+R)
+#   kriss-shell signout    end the session and go back to the login screen (Start, the launcher)
 set -u
 
 data=${KRISS_SHELL_DATA:-/usr/share/kriss-shell}
 qml=$data/qml
+# Left by `kriss-shell signout` so --inside ends the session instead of restarting the shell.
+signout=${XDG_RUNTIME_DIR:-/tmp}/kriss-shell-signout
 
 case "${1:-}" in
 launcher)
@@ -147,6 +150,12 @@ switch-user)
     # and starting it again would do nothing.
     exec systemctl start "kriss-switch-user@$(date +%s).service"
     ;;
+signout)
+    # Quickshell can crash on its way out (Qt.quit()), which --inside would take for a crash
+    # and restart. Leave the marker first, so however the shell ends, the session ends with it.
+    touch "$signout"
+    exec qs -p "$qml" kill
+    ;;
 reapply-modes)
     # Coming back from Switch user, cosmic-comp can leave a monitor showing a stale, zoomed
     # picture (its mode-sets fail while the login screen's compositor owns the GPU). Setting
@@ -178,19 +187,21 @@ greeter)
     ;;
 --inside)
     # The shell inside a running cosmic-comp. Also how to run it nested for development.
-    # ponytail: restart the shell after a crash so open apps survive it; a clean exit
-    # (Sign out in the launcher) ends the session. A crash loop retries once a second.
+    # ponytail: restart the shell after a crash so open apps survive it; a clean exit or
+    # Sign out (`kriss-shell signout`) ends the session. A crash loop retries once a second.
     # The kernel backs memory with 2 MB huge pages for every process (THP "always"), which
     # adds about 110 MB to the shell's half-used heap for no speed it needs. Turn them off for
     # qs and its helpers only (prctl PR_SET_THP_DISABLE, kept across exec); python3 comes with
     # python-pywayland.
     nothp='import ctypes, os, sys; ctypes.CDLL(None).prctl(41, 1, 0, 0, 0); os.execvp(sys.argv[1], sys.argv[1:])'
+    rm -f "$signout"
     while :; do
         # The icon pack: COSMIC's setting, which Settings > Personalise > Icons changes (and
         # then restarts the shell, since Quickshell reads it only at start).
         QS_ICON_THEME=$(tr -d '"' < "${XDG_CONFIG_HOME:-$HOME/.config}/cosmic/com.system76.CosmicTk/v1/icon_theme" 2>/dev/null)
         export QS_ICON_THEME="${QS_ICON_THEME:-Papirus-Dark}"
         python3 -c "$nothp" qs -p "$qml" && exit 0
+        [ -e "$signout" ] && { rm -f "$signout"; exit 0; }
         sleep 1
     done
     ;;
@@ -373,7 +384,7 @@ EOF
     wait "$comp"
     ;;
 *)
-    echo "usage: kriss-shell [launcher|quick|notifications|calendar|widgets|lock|desktop|taskview|desktops add|clipboard|emoji|snap|layout windows|mac|input next|taskbar ACTION|switcher next|media playPause|brightness STEP|screenshot [region]|greeter]" >&2
+    echo "usage: kriss-shell [launcher|quick|notifications|calendar|widgets|lock|desktop|taskview|desktops add|clipboard|emoji|snap|layout windows|mac|input next|taskbar ACTION|switcher next|media playPause|brightness STEP|screenshot [region]|signout|greeter]" >&2
     exit 2
     ;;
 esac

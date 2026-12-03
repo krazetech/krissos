@@ -728,7 +728,7 @@ PanelWindow {
             .concat(appEntries([["com.system76.CosmicFiles", Tr.t("Files")]]))
             .concat([{ text: Tr.t("Search"), run: () => bar.toggle("launcherOpen", true) }]);
         const power = { text: Tr.t("Shut down or sign out"), sub: [
-            { text: Tr.t("Sign out"), glyph: "signout", run: () => Qt.quit() },  // the session ends with the shell
+            { text: Tr.t("Sign out"), glyph: "signout", run: () => Quickshell.execDetached(["kriss-shell", "signout"]) },
             { text: Tr.t("Sleep"), glyph: "sleep", run: () => Quickshell.execDetached(["systemctl", "suspend"]) },
             { text: Tr.t("Shut down"), glyph: "power", run: () => Quickshell.execDetached(["systemctl", "poweroff"]) },
             { text: Tr.t("Restart"), glyph: "restart", run: () => Quickshell.execDetached(["systemctl", "reboot"]) }
