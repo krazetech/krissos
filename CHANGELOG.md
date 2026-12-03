@@ -178,6 +178,8 @@ heading must match the tag exactly (`## 110-rc1`, `## 110`).
 
 ### Fixed
 
+- Sign out always goes back to the login screen, instead of the desktop blinking and coming
+  back.
 - Notification pop-ups and the notification center open smoothly again with a long
   notification history, and Start, quick settings and the calendar open without a slow
   first frame.
