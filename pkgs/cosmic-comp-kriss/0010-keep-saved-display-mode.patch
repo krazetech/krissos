@@ -1,0 +1,61 @@
+diff --git a/src/config/mod.rs b/src/config/mod.rs
+index 06bf0825..ca508ea3 100644
+--- a/src/config/mod.rs
++++ b/src/config/mod.rs
+@@ -42,6 +42,12 @@ use std::{
+ };
+ use tracing::{error, warn};
+ 
++use smithay::reexports::calloop::timer::{TimeoutAction, Timer};
++use std::{sync::atomic::Ordering, time::Duration};
++
++/// How many times in a row the saved output config was turned down; see `read_outputs`.
++static SAVED_CONFIG_RETRIES: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
++
+ mod input_config;
+ pub mod key_bindings;
+ mod types;
+@@ -584,6 +590,20 @@ impl Config {
+                 clock,
+             ) {
+                 warn!(?err, "Failed to set new config.");
++                // KrissOS: a display waking from standby can turn down its saved mode for a
++                // moment (an HDMI link still training). Try the saved config again shortly,
++                // and don't save the fallback below over it.
++                if SAVED_CONFIG_RETRIES.fetch_add(1, Ordering::Relaxed) < 5 {
++                    let _ = loop_handle.insert_source(
++                        Timer::from_duration(Duration::from_secs(2)),
++                        |_, _, state| {
++                            if let Err(err) = state.refresh_output_config() {
++                                warn!(?err, "Retrying the saved output config failed.");
++                            }
++                            TimeoutAction::Drop
++                        },
++                    );
++                }
+                 found_outputs.clear();
+                 for (output, output_config) in outputs.clone().into_iter().zip(known_good_configs) {
+                     let enabled = output_config.enabled.clone();
+@@ -615,7 +635,9 @@ impl Config {
+                         output_state.disable_head(&output);
+                     }
+                 }
++                output_state.update();
+             } else {
++                SAVED_CONFIG_RETRIES.store(0, Ordering::Relaxed);
+                 for (output, enabled) in found_outputs {
+                     if enabled == OutputState::Enabled {
+                         output_state.enable_head(&output);
+@@ -623,10 +645,9 @@ impl Config {
+                         output_state.disable_head(&output);
+                     }
+                 }
++                output_state.update();
++                self.write_outputs(output_state.outputs());
+             }
+-
+-            output_state.update();
+-            self.write_outputs(output_state.outputs());
+         } else {
+             if outputs
+                 .iter()
