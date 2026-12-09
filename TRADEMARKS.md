@@ -33,8 +33,9 @@ The name **KrissOS**, the KrissOS logo, and the "Kriss" names of our components
 ## Official downloads
 
 Official KrissOS images and packages are signed with the KrissOS signing key
-and published only on the KrissOS website and the
-[krazetech/krissos](https://github.com/krazetech/krissos) GitHub releases.
+and published only on the KrissOS website, the
+[krazetech/krissos](https://github.com/krazetech/krissos) GitHub releases, and
+the official [KrissOS SourceForge project](https://sourceforge.net/projects/krissos/).
 Anything from somewhere else isn't from us.
 
 ## Other trademarks
