@@ -6,9 +6,9 @@ name: image-aarch64
 on:
   push:
     branches: [main]
-    paths: ['aarch64/**', 'pkgs/kriss-*/**', 'shell/**', 'theme/**', 'tools/**', '.github/workflows/image-aarch64.yml']
+    paths: ['aarch64/**', 'pkgs/kriss-*/**', 'shell/**', 'welcome/**', 'store/**', 'theme/**', 'tools/**', '.github/workflows/image-aarch64.yml']
   pull_request:
-    paths: ['aarch64/**', 'pkgs/kriss-*/**', 'shell/**', 'theme/**', 'tools/**', '.github/workflows/image-aarch64.yml']
+    paths: ['aarch64/**', 'pkgs/kriss-*/**', 'shell/**', 'welcome/**', 'store/**', 'theme/**', 'tools/**', '.github/workflows/image-aarch64.yml']
   workflow_dispatch:
 
 permissions:

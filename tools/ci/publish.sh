@@ -36,9 +36,12 @@ fi
 printf '%s\n' "$KRISS_GPG_KEY" | gpg --batch --import
 
 cd "$1"
-gh release view "$tag" >/dev/null 2>&1 \
-  || gh release create "$tag" --title "KrissOS package repo [$name] ($arch)" \
-       --notes "Signed [$name] pacman repository. Updated by CI." --latest=false
+if gh release view "$tag" >/dev/null 2>&1; then
+  gh release edit "$tag" --latest=false >/dev/null 2>&1 || true
+else
+  gh release create "$tag" --title "KrissOS package repo [$name] ($arch)" \
+    --notes "Signed [$name] pacman repository. Updated by CI." --latest=false
+fi
 
 # Start from the published db. On the very first publish there is none.
 verify=()

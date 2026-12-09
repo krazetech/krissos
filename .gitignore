@@ -15,3 +15,4 @@ NOTES.md
 *-signing-key.asc
 shell/cosmic-theme/target/
 __pycache__/
+.!*
