@@ -1,4 +1,4 @@
-Origin: https://github.com/CachyOS/linux tag cachyos-7.3.4-1, commit 5a0cc00bc09af5cba01639d19649283b786e9342 (Merge branch '7.3/vesa-dsc-bpp' into 7.3/base-dev)
+Origin: https://github.com/CachyOS/linux tag cachyos-7.3.10-1, commit 437c63c7974e270c1e35dcaaad4d0d25b57d13fc (Merge branch '7.3/vesa-dsc-bpp' into 7.3/base-dev)
 Squashed diff of the upstream commits below; their headers are unmodified.
 
 commit 0a5931ca6469d08b9f98f240db7040531348855a
@@ -107,12 +107,12 @@ Date:   Tue Feb 24 02:15:01 2026 +0800
 
 ---
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 6a276b471..e0be6c51e 100644
+index 443271cbb..d2a27a6dd 100644
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -990,6 +990,11 @@ STATIC_IFN_KUNIT void fill_stream_properties_from_drm_display_mode(
- 
- 	stream->output_color_space = amdgpu_dm_get_output_color_space(timing_out, connector_state);
+@@ -995,6 +995,11 @@ STATIC_IFN_KUNIT void fill_stream_properties_from_drm_display_mode(
+ 	stream->output_color_space = amdgpu_dm_get_output_color_space(timing_out, connector_state,
+ 								      stream->signal);
  	stream->content_type = get_output_content_type(connector_state);
 +
 +	/* DisplayID Type VII pass-through timings. */
@@ -122,7 +122,7 @@ index 6a276b471..e0be6c51e 100644
  }
  EXPORT_IF_KUNIT(fill_stream_properties_from_drm_display_mode);
  
-@@ -1470,6 +1475,7 @@ create_stream_for_sink(struct drm_connector *connector,
+@@ -1475,6 +1480,7 @@ create_stream_for_sink(struct drm_connector *connector,
  	struct drm_display_mode mode;
  	struct drm_display_mode saved_mode;
  	struct drm_display_mode *freesync_mode = NULL;
@@ -130,7 +130,7 @@ index 6a276b471..e0be6c51e 100644
  	bool native_mode_found = false;
  	bool recalculate_timing = false;
  	bool scale = dm_state->scaling != RMX_OFF;
-@@ -1561,6 +1567,16 @@ create_stream_for_sink(struct drm_connector *connector,
+@@ -1566,6 +1572,16 @@ create_stream_for_sink(struct drm_connector *connector,
  		}
  	}
  
@@ -239,7 +239,7 @@ index ef7e6c9bd..4b87fcd28 100644
  
  /*
 diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index 6a729b065..a0db99080 100644
+index e5db39491..7295fa3b6 100644
 --- a/drivers/gpu/drm/drm_edid.c
 +++ b/drivers/gpu/drm/drm_edid.c
 @@ -45,6 +45,7 @@
@@ -398,30 +398,31 @@ index 6a729b065..a0db99080 100644
  
  static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *dev,
 -							    const struct displayid_detailed_timings_1 *timings,
--							    bool type_7)
+-							    bool type_7, int block_rev)
 +							    const struct displayid_block *block,
 +							    const struct displayid_detailed_timings_1 *timings)
  {
  	struct drm_display_mode *mode;
  	unsigned int pixel_clock = (timings->pixel_clock[0] |
-@@ -6967,11 +6992,16 @@ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *d
+@@ -6967,11 +6992,17 @@ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *d
  	unsigned int vsync_width = le16_to_cpu(timings->vsw) + 1;
  	bool hsync_positive = le16_to_cpu(timings->hsync) & (1 << 15);
  	bool vsync_positive = le16_to_cpu(timings->vsync) & (1 << 15);
 +	bool type_7 = block->tag == DATA_BLOCK_2_TYPE_7_DETAILED_TIMING;
++	int block_rev = FIELD_GET(DISPLAYID_BLOCK_REV, block->rev);
  
  	mode = drm_mode_create(dev);
  	if (!mode)
  		return NULL;
  
-+	if (type_7 && FIELD_GET(DISPLAYID_BLOCK_REV, block->rev) >= 1)
++	if (type_7 && block_rev >= 1)
 +		mode->dsc_passthrough_timings_support =
 +			block->rev & DISPLAYID_BLOCK_PASSTHROUGH_TIMINGS_SUPPORT;
 +
  	/* resolution is kHz for type VII, and 10 kHz for type I */
  	mode->clock = type_7 ? pixel_clock : pixel_clock * 10;
  	mode->hdisplay = hactive;
-@@ -7004,7 +7034,6 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
+@@ -7005,7 +7036,6 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
  	int num_timings;
  	struct drm_display_mode *newmode;
  	int num_modes = 0;
@@ -429,16 +430,17 @@ index 6a729b065..a0db99080 100644
  	/* blocks must be multiple of 20 bytes length */
  	if (block->num_bytes % 20)
  		return 0;
-@@ -7013,7 +7042,7 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
+@@ -7014,8 +7044,7 @@ static int add_displayid_detailed_1_modes(struct drm_connector *connector,
  	for (i = 0; i < num_timings; i++) {
  		struct displayid_detailed_timings_1 *timings = &det->timings[i];
  
--		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7);
+-		newmode = drm_mode_displayid_detailed(connector->dev, timings, type_7,
+-						      block->rev & 0x7);
 +		newmode = drm_mode_displayid_detailed(connector->dev, block, timings);
  		if (!newmode)
  			continue;
  
-@@ -7060,7 +7089,8 @@ static int add_displayid_formula_modes(struct drm_connector *connector,
+@@ -7062,7 +7091,8 @@ static int add_displayid_formula_modes(struct drm_connector *connector,
  	struct drm_display_mode *newmode;
  	int num_modes = 0;
  	bool type_10 = block->tag == DATA_BLOCK_2_TYPE_10_FORMULA_TIMING;
