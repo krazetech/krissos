@@ -1,49 +1,49 @@
-Origin: https://github.com/CachyOS/linux tag cachyos-7.3.4-1, commit 297ffc72657f6b50ee02cc4f7525176201a10004 (Merge branch '7.3/snd-codecs' into 7.3/base-dev)
+Origin: https://github.com/CachyOS/linux tag cachyos-7.4.0-1, commit 45bac7eca21068f026377641904b7973cff68c69 (Merge branch '7.4/snd-codecs' into 7.4/base-dev)
 Squashed diff of the upstream commits below; their headers are unmodified.
 
-commit 9d043d31363d442afa9f3401e81dafdfb9700e67
+commit 00b0b450dd81795a4eedcd88d45761960d9484f8
 Author: PastellaPNG <83626012+BreadJS@users.noreply.github.com>
 Date:   Sat Dec 6 00:54:57 2025 +0100
 
     Sound support for the Samsung Galaxy Book 4
 
-commit 53e43a1b7c9fc899dce688a0ee0ac4ca2592ec68
+commit 35d9b7885bb9da054ee7c3c7c3f4f0ffc62e8cf5
 Author: PastellaPNG <83626012+BreadJS@users.noreply.github.com>
 Date:   Sun Dec 7 14:28:30 2025 +0100
 
     Rename model number of Book4 360 and Book4 Pro
 
-commit 8c788eb17d5f20f724c2da78b211079939860e24
+commit d25c9ae14f5e150f4b2b6ce3188bd01163da3feb
 Author: PastellaPNG <83626012+BreadJS@users.noreply.github.com>
 Date:   Sun Dec 7 14:30:27 2025 +0100
 
     Added fixup model
 
-commit 18fb769463177a1afe1eb3ad4d8e0bbbd03065b8
+commit 55e4eefa12d2d32454d69925356ab82c14cb0177
 Author: PastellaPNG <83626012+BreadJS@users.noreply.github.com>
 Date:   Sun Dec 7 14:49:25 2025 +0100
 
     Typo: Book 4 360 was a Book 4 Pro 360
 
-commit 7b541b30743e3a7212fed716dce61c79658f647b
+commit 530dc9e30c7c5609174e475bf9540a00229221dd
 Author: PastellaPNG <83626012+BreadJS@users.noreply.github.com>
 Date:   Mon Dec 8 00:30:42 2025 +0100
 
     Added Galaxy Book 5 and removed duplicated line
 
-commit 8de4bf835ccecf7fc099c6a46801b43d9290c6f9
+commit 9e003a8b8bf6e37540aeb343d358e4418ace527f
 Author: PastellaPNG <83626012+BreadJS@users.noreply.github.com>
 Date:   Mon Dec 8 14:59:43 2025 +0100
 
     Added support for Book4 Pro 16-inch and Book4 Ultra
 
-commit e3732ab14f2d6cbb793e4c2699ae9a147de777e8
+commit 3f666c1ae4d51fb3ddfe065ed2199039ae3892c4
 Author: BreadJS <cuperus.kevin@hotmail.com>
 Date:   Thu Dec 25 21:36:35 2025 +0100
 
     Put the new biquads from the official Samsung firmware in the firmware blob
 
-commit eec9fb473ef79f2d71ef47bd08840a9e421fe592
+commit 620ad87d81ec98d648e16f785e3c788ef173b362
 Author: Eric Naim <dnaim@cachyos.org>
 Date:   Sun Mar 29 23:43:25 2026 +0800
 
@@ -53,10 +53,10 @@ Date:   Sun Mar 29 23:43:25 2026 +0800
 
 ---
 diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
-index 163a3cccf..80e2c7e08 100644
+index 9218264f8..e00d00a2f 100644
 --- a/drivers/acpi/scan.c
 +++ b/drivers/acpi/scan.c
-@@ -1760,6 +1760,7 @@ static bool acpi_device_enumeration_by_parent(struct acpi_device *device)
+@@ -1830,6 +1830,7 @@ static bool acpi_device_enumeration_by_parent(struct acpi_device *device)
  		{"CSC3557", },
  		{"INT33FE", },
  		{"INT3515", },
@@ -65,7 +65,7 @@ index 163a3cccf..80e2c7e08 100644
  		/* Non-conforming _HID for Cirrus Logic already released */
  		{"CLSA0100", },
 diff --git a/drivers/platform/x86/serial-multi-instantiate.c b/drivers/platform/x86/serial-multi-instantiate.c
-index 3e89fcdd4..6a716cf55 100644
+index ffec4f0a4..8a902549a 100644
 --- a/drivers/platform/x86/serial-multi-instantiate.c
 +++ b/drivers/platform/x86/serial-multi-instantiate.c
 @@ -409,6 +409,17 @@ static const struct smi_node tas2781_hda = {
@@ -95,10 +95,10 @@ index 3e89fcdd4..6a716cf55 100644
  	/* Non-conforming _HID for Cirrus Logic already released */
  	{ "CLSA0100", (unsigned long)&cs35l41_hda },
 diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index 68650004c..25bd9da9c 100644
+index 2cc76b251..a76c99e9c 100644
 --- a/sound/hda/codecs/realtek/alc269.c
 +++ b/sound/hda/codecs/realtek/alc269.c
-@@ -3421,6 +3421,11 @@ static void cs35l41_fixup_spi_four(struct hda_codec *codec, const struct hda_fix
+@@ -3521,6 +3521,11 @@ static void cs35l41_fixup_spi_four(struct hda_codec *codec, const struct hda_fix
  	comp_generic_fixup(codec, action, "spi", "CSC3551", "-%s:00-cs35l41-hda.%d", 4);
  }
  
@@ -110,15 +110,15 @@ index 68650004c..25bd9da9c 100644
  static void alc287_fixup_legion_16achg6_speakers(struct hda_codec *cdc, const struct hda_fixup *fix,
  						 int action)
  {
-@@ -4243,6 +4248,7 @@ enum {
- 	ALC298_FIXUP_SAMSUNG_AMP,
+@@ -4420,6 +4425,7 @@ enum {
+ 	ALC298_FIXUP_MSI_GE66_ALC1316_AMP,
  	ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS,
  	ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS,
 +	ALC298_FIXUP_SAMSUNG_MAX98390_4_AMPS,
  	ALC298_FIXUP_LG_GRAM_STYLE_14,
  	ALC298_FIXUP_RAZER_BLADE16_2025_PINS,
  	ALC298_FIXUP_RAZER_BLADE16_2025,
-@@ -6123,6 +6129,10 @@ static const struct hda_fixup alc269_fixups[] = {
+@@ -6374,6 +6380,10 @@ static const struct hda_fixup alc269_fixups[] = {
  		.type = HDA_FIXUP_FUNC,
  		.v.func = alc298_fixup_lg_gram_style_14
  	},
@@ -129,7 +129,7 @@ index 68650004c..25bd9da9c 100644
  	[ALC298_FIXUP_SAMSUNG_HEADPHONE_VERY_QUIET] = {
  		.type = HDA_FIXUP_VERBS,
  		.v.verbs = (const struct hda_verb[]) {
-@@ -8061,6 +8071,11 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+@@ -8404,6 +8414,11 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
  	SND_PCI_QUIRK(0x144d, 0xc876, "Samsung 730QED (NP730QED-KA2US)", ALC256_FIXUP_SAMSUNG_HEADPHONE_VERY_QUIET),
  	SND_PCI_QUIRK(0x144d, 0xca03, "Samsung Galaxy Book2 Pro 360 (NP930QED)", ALC298_FIXUP_SAMSUNG_AMP),
  	SND_PCI_QUIRK(0x144d, 0xca06, "Samsung Galaxy Book3 360 (NP730QFG)", ALC298_FIXUP_SAMSUNG_HEADPHONE_VERY_QUIET),
@@ -141,8 +141,8 @@ index 68650004c..25bd9da9c 100644
  	SND_PCI_QUIRK(0x144d, 0xc868, "Samsung Galaxy Book2 Pro (NP930XED)", ALC298_FIXUP_SAMSUNG_AMP),
  	SND_PCI_QUIRK(0x144d, 0xc870, "Samsung Galaxy Book2 Pro (NP950XED)", ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS),
  	SND_PCI_QUIRK(0x144d, 0xc872, "Samsung Galaxy Book2 Pro (NP950XEE)", ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS),
-@@ -8660,6 +8675,7 @@ static const struct hda_model_fixup alc269_fixup_models[] = {
- 	{.id = ALC298_FIXUP_SAMSUNG_AMP, .name = "alc298-samsung-amp"},
+@@ -9036,6 +9051,7 @@ static const struct hda_model_fixup alc269_fixup_models[] = {
+ 	{.id = ALC298_FIXUP_MSI_GE66_ALC1316_AMP, .name = "alc298-alc1316-amp"},
  	{.id = ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS, .name = "alc298-samsung-amp-v2-2-amps"},
  	{.id = ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS, .name = "alc298-samsung-amp-v2-4-amps"},
 +	{.id = ALC298_FIXUP_SAMSUNG_MAX98390_4_AMPS, .name = "alc298-samsung-max98390-4-amps"},
@@ -150,10 +150,10 @@ index 68650004c..25bd9da9c 100644
  	{.id = ALC255_FIXUP_XIAOMI_HEADSET_MIC, .name = "alc255-xiaomi-headset"},
  	{.id = ALC274_FIXUP_HP_MIC, .name = "alc274-hp-mic-detect"},
 diff --git a/sound/hda/codecs/side-codecs/Kconfig b/sound/hda/codecs/side-codecs/Kconfig
-index f90f1dfce..61e5a8fca 100644
+index b7e2a6fa4..6d58a5c9b 100644
 --- a/sound/hda/codecs/side-codecs/Kconfig
 +++ b/sound/hda/codecs/side-codecs/Kconfig
-@@ -161,3 +161,22 @@ config SND_HDA_SCODEC_TAS2781_SPI
+@@ -162,3 +162,22 @@ config SND_HDA_SCODEC_TAS2781_SPI
  
  comment "Set to Y if you want auto-loading the side codec driver"
  	depends on SND_HDA=y && SND_HDA_SCODEC_TAS2781_SPI=m
@@ -799,10 +799,10 @@ index 000000000..38d2ca7f8
 +MODULE_AUTHOR("Kevin Cuperus <cuperus.kevin@hotmail.com>");
 +MODULE_LICENSE("GPL");
 diff --git a/sound/soc/codecs/max98390.c b/sound/soc/codecs/max98390.c
-index 2295fc057..2dd6ba7f2 100644
+index 537134bc6..af7643a34 100644
 --- a/sound/soc/codecs/max98390.c
 +++ b/sound/soc/codecs/max98390.c
-@@ -980,7 +980,7 @@ static const struct snd_soc_component_driver soc_codec_dev_max98390 = {
+@@ -990,7 +990,7 @@ static const struct snd_soc_component_driver soc_codec_dev_max98390 = {
  	.endianness		= 1,
  };
  
@@ -811,7 +811,7 @@ index 2295fc057..2dd6ba7f2 100644
  	.reg_bits         = 16,
  	.val_bits         = 8,
  	.max_register     = MAX98390_R24FF_REV_ID,
-@@ -990,6 +990,7 @@ static const struct regmap_config max98390_regmap = {
+@@ -1000,6 +1000,7 @@ static const struct regmap_config max98390_regmap = {
  	.volatile_reg	  = max98390_volatile_reg,
  	.cache_type       = REGCACHE_RBTREE,
  };
@@ -819,7 +819,7 @@ index 2295fc057..2dd6ba7f2 100644
  
  static void max98390_slot_config(struct i2c_client *i2c,
  	struct max98390_priv *max98390)
-@@ -1114,6 +1115,7 @@ MODULE_DEVICE_TABLE(of, max98390_of_match);
+@@ -1124,6 +1125,7 @@ MODULE_DEVICE_TABLE(of, max98390_of_match);
  
  #ifdef CONFIG_ACPI
  static const struct acpi_device_id max98390_acpi_match[] = {
