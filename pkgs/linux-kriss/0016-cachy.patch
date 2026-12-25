@@ -1,0 +1,120 @@
+Origin: https://github.com/CachyOS/linux tag cachyos-7.4.0-3, commit 3b8b6fd5bfab79d303a7d50d07129eb8d8a1b568 (Merge branch '7.4/cachy' into 7.4/base-dev)
+Squashed diff of the upstream commits below; their headers are unmodified.
+
+commit ea764a1506a60ffc1ae8c7aec27c7b98f3433fad
+Author: Peter Jung <ptr1337@cachyos.org>
+Date:   Thu Dec 24 13:06:48 2026 +0100
+
+    Revert "sched/fair: do not push running tasks to better cores from newidle"
+    
+    This reverts commit 2f15a250eb80dfb532ef0d6c40e40f8457529fe9.
+
+commit 17c4e7084a74d4609a05b08dfc6623fb3b2addd7
+Author: Peter Jung <ptr1337@cachyos.org>
+Date:   Thu Dec 24 13:06:48 2026 +0100
+
+    sched/fair: Avoid priority-only newidle pushes within the LLC
+    
+    With NI_RANDOM bypassed inside the LLC, a short idle gap on a preferred
+    core can trigger active balancing of a task running on another core.
+    On a Ryzen 9 9950X the frame workload from issue #1254 produced about
+    35,000 migration thread runs per second on one CCD.
+    
+    Adapt the approach proposed by kengzzzz in the linked report. Skip
+    priority-only pushes during newidle balance within the LLC. Check for
+    waiting work on each eligible runqueue before giving a group priority
+    for asymmetric packing. A cluster with one task per busy CPU could
+    otherwise hide a busy SMT core even though it has no work to pull.
+    
+    Preserve SMT relief, periodic and NOHZ idle balancing, and cross-LLC
+    balancing. Enable NI_ASYM_PUSH to restore the previous policy.
+    
+    OpenAI Codex adapted the reporter's patch and tested the scheduler
+    decisions with a userspace harness.
+    
+    Fixes: 21cc3bcb089c ("CACHYMOD: sched/fair: Restrict NI_RANDOM throttling to !SD_SHARE_LLC domains")
+    Link: https://github.com/CachyOS/linux-cachyos/issues/1254
+
+---
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 00a763c5f..34c6ec3cd 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -12020,6 +12020,17 @@ static inline bool sched_asym(struct sched_domain *sd, int dst_cpu, int src_cpu)
+ 		sched_asym_prefer(dst_cpu, src_cpu);
+ }
+ 
++/*
++ * Newidle scans within the LLC bypass NI_RANDOM. Leave priority-only
++ * pushes to periodic and NOHZ idle balancing so short idle gaps don't
++ * trigger a stop on another CPU.
++ */
++static inline bool newidle_skip_asym_push(struct lb_env *env)
++{
++	return env->idle == CPU_NEWLY_IDLE && (env->sd->flags & SD_SHARE_LLC) &&
++	       !sched_feat(NI_ASYM_PUSH);
++}
++
+ /**
+  * sched_group_asym - Check if the destination CPU can do asym_packing balance
+  * @env:	The load balancing environment
+@@ -12359,12 +12370,11 @@ static inline void update_sg_lb_stats(struct lb_env *env,
+ 
+ 	if (!local_group) {
+ 		/*
+-		 * Check if dst CPU is idle and preferred to this group. Newidle
+-		 * does not push running tasks up the CPU priorities, so for it
+-		 * a group without a waiting task would only hide the others.
++		 * Without priority pushes, a group with one task per busy
++		 * CPU must not hide a group with work we can pull.
+ 		 */
+ 		if (env->idle && sgs->sum_h_nr_running &&
+-		    (env->idle != CPU_NEWLY_IDLE || waiting) &&
++		    (waiting || !newidle_skip_asym_push(env)) &&
+ 		    sched_group_asym(env, sgs, group))
+ 			sgs->group_asym_packing = 1;
+ 
+@@ -13608,21 +13618,21 @@ asym_active_balance(struct lb_env *env)
+ 	/*
+ 	 * ASYM_PACKING needs to force migrate tasks from busy but lower
+ 	 * priority CPUs in order to pack all tasks in the highest priority
+-	 * CPUs. When done between cores, do it only if the whole core if the
+-	 * whole core is idle.
++	 * CPUs. When balancing between cores, require the entire
++	 * destination core to be idle.
+ 	 *
+ 	 * If @env::src_cpu is an SMT core with busy siblings, let
+ 	 * the lower priority @env::dst_cpu help it. Do not follow
+ 	 * CPU priority.
+-	 *
+-	 * Newidle balancing runs far too often to follow CPU priority: tasks
+-	 * would keep getting stopped and moved between cores. Leave that to
+-	 * the periodic balancing.
+-	 */
+-	return env->idle && sched_use_asym_prio(env->sd, env->dst_cpu) &&
+-	       ((env->idle != CPU_NEWLY_IDLE &&
+-		 sched_asym_prefer(env->dst_cpu, env->src_cpu)) ||
+-		!sched_use_asym_prio(env->sd, env->src_cpu));
++	 */
++	if (!env->idle || !sched_use_asym_prio(env->sd, env->dst_cpu))
++		return false;
++
++	if (!newidle_skip_asym_push(env) &&
++	    sched_asym_prefer(env->dst_cpu, env->src_cpu))
++		return true;
++
++	return !sched_use_asym_prio(env->sd, env->src_cpu);
+ }
+ 
+ static inline bool
+diff --git a/kernel/sched/features.h b/kernel/sched/features.h
+index e529ff1ab..6657606a7 100644
+--- a/kernel/sched/features.h
++++ b/kernel/sched/features.h
+@@ -142,3 +142,6 @@ SCHED_FEAT(LATENCY_WARN, false)
+  */
+ SCHED_FEAT(NI_RANDOM, true)
+ SCHED_FEAT(NI_RATE, false)
++
++/* Let newidle push running tasks to higher-priority CPUs within the LLC. */
++SCHED_FEAT(NI_ASYM_PUSH, false)

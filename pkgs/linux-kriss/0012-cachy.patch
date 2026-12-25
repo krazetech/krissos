@@ -1,0 +1,86 @@
+Origin: https://github.com/CachyOS/linux tag cachyos-7.4.0-3, commit 2cf3c59c3782db1e7d7b73cd1635a9690d322904 (Merge branch '7.4/cachy' into 7.4/base-dev)
+Squashed diff of the upstream commits below; their headers are unmodified.
+
+commit 2f15a250eb80dfb532ef0d6c40e40f8457529fe9
+Author: ferreo <harderthanfire@gmail.com>
+Date:   Wed Dec 23 11:58:46 2026 +0000
+
+    sched/fair: do not push running tasks to better cores from newidle
+    
+    Newidle balancing is no longer throttled between cores that share a cache,
+    which finds waiting tasks sooner. On CPUs with preferred cores, a search that
+    finds nothing waiting still moved a running task when the idle core ranked
+    higher, so busy tasks were stopped and moved between cores tens of thousands
+    of times a second.
+    
+    Newidle now only does that for a core with two busy threads. Periodic
+    balancing still moves tasks to better cores.
+    
+    Frames of 15 workers and 3 steady threads on a simulated 9950X3D, 99th
+    percentile and forced moves per second:
+    
+                         one CCD             two CCDs
+      before             300 us  11600       325-361 us  9200-37800
+      after              304 us   8000       222-231 us   500-1800
+      newidle throttled  468 us   1400       258-338 us  1200-1600
+    
+    Based on a patch by kengzzzz.
+    
+    Fixes: 21cc3bcb089c ("CACHYMOD: sched/fair: Restrict NI_RANDOM throttling to !SD_SHARE_LLC domains")
+    Link: https://github.com/CachyOS/linux-cachyos/issues/1254
+    Link: https://git.pika-os.com/kernel-packages/linux-pikaos-7.4/commit/616190b82074f57805d55c6b44687d433b502c72
+
+---
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index c6edc3c58..00a763c5f 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -12264,6 +12264,7 @@ static inline void update_sg_lb_stats(struct lb_env *env,
+ {
+ 	int i, nr_running, local_group, sd_flags = env->sd->flags;
+ 	bool balancing_at_rd = !env->sd->parent;
++	bool waiting = false;
+ 
+ 	memset(sgs, 0, sizeof(*sgs));
+ 
+@@ -12311,6 +12312,9 @@ static inline void update_sg_lb_stats(struct lb_env *env,
+ 		if (balancing_at_rd && nr_running > 1)
+ 			*sg_overloaded = 1;
+ 
++		if (nr_running > 1 && rq->cfs.h_nr_runnable)
++			waiting = true;
++
+ #ifdef CONFIG_NUMA_BALANCING
+ 		/* Only fbq_classify_group() uses this to classify NUMA groups */
+ 		if (sd_flags & SD_NUMA) {
+@@ -12354,8 +12358,13 @@ static inline void update_sg_lb_stats(struct lb_env *env,
+ 	sgs->group_weight = group->group_weight;
+ 
+ 	if (!local_group) {
+-		/* Check if dst CPU is idle and preferred to this group */
++		/*
++		 * Check if dst CPU is idle and preferred to this group. Newidle
++		 * does not push running tasks up the CPU priorities, so for it
++		 * a group without a waiting task would only hide the others.
++		 */
+ 		if (env->idle && sgs->sum_h_nr_running &&
++		    (env->idle != CPU_NEWLY_IDLE || waiting) &&
+ 		    sched_group_asym(env, sgs, group))
+ 			sgs->group_asym_packing = 1;
+ 
+@@ -13605,9 +13614,14 @@ asym_active_balance(struct lb_env *env)
+ 	 * If @env::src_cpu is an SMT core with busy siblings, let
+ 	 * the lower priority @env::dst_cpu help it. Do not follow
+ 	 * CPU priority.
++	 *
++	 * Newidle balancing runs far too often to follow CPU priority: tasks
++	 * would keep getting stopped and moved between cores. Leave that to
++	 * the periodic balancing.
+ 	 */
+ 	return env->idle && sched_use_asym_prio(env->sd, env->dst_cpu) &&
+-	       (sched_asym_prefer(env->dst_cpu, env->src_cpu) ||
++	       ((env->idle != CPU_NEWLY_IDLE &&
++		 sched_asym_prefer(env->dst_cpu, env->src_cpu)) ||
+ 		!sched_use_asym_prio(env->sd, env->src_cpu));
+ }
+ 
